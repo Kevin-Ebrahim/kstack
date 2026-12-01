@@ -32,14 +32,14 @@ The upgrade links new skills and removes retired skill symlinks that belong to t
 
 ## Optional upstream libraries
 
-Add the flags for the libraries you want. This example previews all three. Replace the sample path with the root of your UI project.
+Add the flags for the libraries you want. This example previews a global install of all three for Codex.
 
 ```bash
 ./scripts/install.sh --dry-run --with-matt-pocock --with-impeccable \
-  --with-emil /path/to/ui-project
+  --with-emil-global
 ```
 
-Review the commands and destinations, then drop `--dry-run` to install. Impeccable and Matt's plugin install globally. Emil's skills go into the project you passed to `--with-emil`. Open a new Codex session after installation.
+Review the commands and destinations, then drop `--dry-run` to install. For a project-only install of Emil's skills, use `--with-emil /path/to/ui-project`. Open a new Codex session after installation.
 
 Use the commands below to install each library on its own.
 
@@ -64,10 +64,10 @@ Use `$impeccable` to see its commands or `$impeccable critique` to review an int
 
 ## Emil Kowalski
 
-Run this from the root of your UI project.
+To install Emil's skills globally without running the kstack installer, use the Skills CLI.
 
 ```bash
-npx skills@latest add emilkowalski/skills --agent codex --skill '*' --yes
+npx skills@latest add emilkowalski/skills --global --agent codex --skill '*' --yes
 ```
 
 Use `$ask-emil` to choose a workflow. Use `$prototype` for Emil's UI variants and `$mattpocock-skills:prototype` for Matt's engineering prototypes. [Emil's skill guide](https://aiforui.dev/skills)

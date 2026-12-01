@@ -12,12 +12,14 @@ usage() {
   printf '  --with-impeccable    Install Impeccable globally for Codex.\n'
   printf '  --with-matt-pocock   Install Matt Pocock’s Codex plugin.\n'
   printf '  --with-emil DIR      Install Emil Kowalski’s skills in project DIR.\n'
+  printf '  --with-emil-global   Install Emil Kowalski’s skills globally for Codex.\n'
 }
 
 dry_run=false
 upgrade=false
 with_impeccable=false
 with_matt_pocock=false
+with_emil_global=false
 emil_project=
 while [[ ${1:-} == -* ]]; do
   case "$1" in
@@ -26,6 +28,7 @@ while [[ ${1:-} == -* ]]; do
     --upgrade) upgrade=true ;;
     --with-impeccable) with_impeccable=true ;;
     --with-matt-pocock) with_matt_pocock=true ;;
+    --with-emil-global) with_emil_global=true ;;
     --with-emil)
       if [[ -z ${2:-} || $2 == -* ]]; then
         printf 'Pass a project directory after --with-emil.\n' >&2
@@ -52,7 +55,7 @@ if [[ -n $emil_project ]]; then
 fi
 
 if ! "$dry_run"; then
-  if { "$with_impeccable" || [[ -n $emil_project ]]; } && ! command -v npx >/dev/null; then
+  if { "$with_impeccable" || "$with_emil_global" || [[ -n $emil_project ]]; } && ! command -v npx >/dev/null; then
     printf 'npx is required to install Impeccable or Emil Kowalski’s skills.\n' >&2
     exit 1
   fi
@@ -176,6 +179,10 @@ if "$with_matt_pocock"; then
   run_upstream "$repo_dir" codex plugin marketplace add mattpocock/skills
   run_upstream "$repo_dir" codex plugin add mattpocock-skills@mattpocock
 fi
+emil_install=(npx --yes skills@latest add emilkowalski/skills --agent codex --skill '*' --yes)
+if "$with_emil_global"; then
+  run_upstream "$repo_dir" "${emil_install[@]}" --global
+fi
 if [[ -n $emil_project ]]; then
-  run_upstream "$emil_project" npx --yes skills@latest add emilkowalski/skills --agent codex --skill '*' --yes
+  run_upstream "$emil_project" "${emil_install[@]}"
 fi
