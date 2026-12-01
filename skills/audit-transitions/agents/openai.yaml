@@ -1,0 +1,3 @@
+interface:
+  display_name: "Audit UI transitions"
+  short_description: "Catch single-frame flashes during navigation and form steps"
