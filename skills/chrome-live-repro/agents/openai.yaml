@@ -1,0 +1,3 @@
+interface:
+  display_name: "Chrome Live Repro"
+  short_description: "Reproduce state-dependent bugs in the affected Chrome tab"

@@ -55,6 +55,7 @@ Pick a skill for the task and read its instructions. Skills with the `$mattpococ
 ## Interface design and quality
 
 Use [audit-transitions](../../audit-transitions/SKILL.md) to check each step of a browser flow for blank frames, loading flashes and layout jumps.
+Use [chrome-live-repro](../../chrome-live-repro/SKILL.md) when reproducing a browser bug depends on focus, timing, action order, or the state of an open Chromium tab.
 
 Use `$impeccable shape` to plan an interface, `$impeccable critique` to review the design, or `$impeccable audit` to check accessibility and other technical issues. Run `$impeccable` for the full command list. [Impeccable setup](../../../docs/setup.md#impeccable)
 
