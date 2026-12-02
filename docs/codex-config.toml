@@ -1,0 +1,195 @@
+# Reference copy of ~/.codex/config.toml; project trust entries are omitted.
+# Replace the Context7 API key placeholder before using this configuration.
+
+model = "gpt-6.1-terra"
+model_reasoning_effort = "xhigh"
+service_tier = "fast"
+web_search = "live"
+approvals_reviewer = "auto_review"
+
+sandbox_mode = "workspace-write"
+approval_policy = "on-request"
+
+[sandbox_workspace_write]
+network_access = true
+
+[tui]
+status_line = ["model-with-reasoning", "git-branch", "context-remaining", "weekly-limit", "permissions"]
+status_line_use_colors = true
+pet = "null-signal"
+screen_reader_detection_done = true
+session_picker_view = "comfortable"
+
+[tui.model_availability_nux]
+gpt-6-astra = 4
+"gpt-6.1-sol" = 4
+
+[desktop]
+followUpQueueMode = "queue"
+appearanceDarkCodeThemeId = "everforest"
+composerEnterBehavior = "cmdAlways"
+enabled-reasoning-efforts = ["low", "medium", "high", "xhigh", "ultra", "persistent", "max"]
+selected-avatar-id = "pet_6af815a3172881919c489488f32a9e35"
+git-branch-prefix = ""
+git-worktree-root = "/home/kevin/dev/worktrees"
+worktree-upstream-refresh-mode = "best-effort"
+conversationDetailMode = "STEPS_COMMANDS"
+usePointerCursors = true
+show-context-window-usage = true
+notifications-turn-mode = "always"
+
+[desktop.appearanceDarkChromeTheme]
+accent = "#a7c080"
+accentSource = "custom"
+contrast = 60
+ink = "#d3c6aa"
+opaqueWindows = false
+surface = "#2d353b"
+
+[desktop.appearanceDarkChromeTheme.fonts]
+
+[desktop.appearanceDarkChromeTheme.semanticColors]
+diffAdded = "#a7c080"
+diffRemoved = "#e67e80"
+skill = "#ad7bf9"
+
+[marketplaces.openai-bundled]
+source_type = "local"
+source = "/home/kevin/.codex/.tmp/bundled-marketplaces/openai-bundled"
+
+[marketplaces.openai-primary-runtime]
+source_type = "local"
+source = "/home/kevin/.cache/codex-runtimes/codex-primary-runtime/plugins/openai-primary-runtime"
+
+[marketplaces.mattpocock]
+source_type = "git"
+source = "https://github.com/mattpocock/skills.git"
+
+[plugins."codex-app-tools@openai-bundled"]
+enabled = true
+
+[plugins."browser@openai-bundled"]
+enabled = true
+
+[plugins."unified-computer-use@openai-bundled"]
+enabled = true
+
+[plugins."visualize@openai-bundled"]
+enabled = true
+
+[plugins."documents@openai-primary-runtime"]
+enabled = true
+
+[plugins."pdf@openai-primary-runtime"]
+enabled = true
+
+[plugins."spreadsheets@openai-primary-runtime"]
+enabled = true
+
+[plugins."presentations@openai-primary-runtime"]
+enabled = true
+
+[plugins."template-creator@openai-primary-runtime"]
+enabled = true
+
+[plugins."chrome@openai-bundled"]
+enabled = true
+
+[plugins."mattpocock-skills@mattpocock"]
+enabled = true
+
+[mcp_servers.node_repl]
+command = "/usr/lib/chatgpt/resources/cua_node/bin/node_repl"
+env_vars = ["BROWSER_USE_ACCESS_EXECUTOR_ID", "BROWSER_USE_ACCESS_PIPE_PATH", "BROWSER_USE_ACCESS_VERIFYING_IDENTITY", "CODEX_APP_RUNTIME_CLI_PATH"]
+startup_timeout_sec = 120.0
+
+[mcp_servers.node_repl.env]
+BROWSER_USE_AVAILABLE_BACKENDS = "chrome,iab,mcpapps"
+BROWSER_USE_CODEX_APP_BUILD_FLAVOR = "prod"
+BROWSER_USE_CODEX_APP_VERSION = "26.1120.50957"
+BROWSER_USE_TINYSKY_ENABLED = "1"
+CODEX_CLI_PATH = "/usr/lib/chatgpt/resources/codex"
+CODEX_HOME = "/home/kevin/.codex"
+NODE_REPL_INSTRUCTIONS_USE_CASE_BROWSER = ""
+NODE_REPL_INSTRUCTIONS_USE_CASE_CHROME = ""
+NODE_REPL_LAZY_TRUSTED_WORKER = "0"
+NODE_REPL_NATIVE_PIPE_CONNECT_TIMEOUT_MS = "1000"
+NODE_REPL_NODE_MODULE_DIRS = "/usr/lib/chatgpt/resources/cua_node/lib/node_modules"
+NODE_REPL_NODE_PATH = "/usr/lib/chatgpt/resources/cua_node/bin/node"
+NODE_REPL_TRUSTED_CODE_PATHS = "/home/kevin/.codex:/usr/lib/chatgpt/resources/cua_node/lib/node_modules"
+NODE_REPL_TRUSTED_SERVICES = '{"browser":"/home/kevin/.codex/plugins/cache/openai-bundled/browser/26.1120.50957/scripts/browser-service.mjs"}'
+
+[mcp_servers.context7]
+command = "npx"
+args = ["-y", "@upstash/context7-mcp", "--api-key", "YOUR_CONTEXT7_API_KEY"]
+
+[mcp_servers.playwright]
+command = "npx"
+args = ["@playwright/mcp@latest", "--executable-path", "/usr/bin/chromium"]
+
+[mcp_servers.chrome-devtools]
+command = "npx"
+args = ["chrome-devtools-mcp@latest", "--executablePath", "/usr/bin/chromium"]
+
+[mcp_servers.serena]
+command = "serena"
+args = ["start-mcp-server", "--context=codex", "--project-from-cwd"]
+
+[mcp_servers.blender]
+command = "uvx"
+args = ["--python", "3.11", "blender-mcp@1.9.1"]
+
+[mcp_servers.blender.env]
+BLENDER_HOST = "127.0.0.1"
+BLENDER_MCP_SAFE_MODE = "1"
+BLENDER_PORT = "9876"
+DISABLE_TELEMETRY = "true"
+UV_PYTHON_PREFERENCE = "only-managed"
+
+[mcp_servers.chrome-live]
+command = "npx"
+args = ["-y", "chrome-devtools-mcp@latest", "--autoConnect", "--userDataDir=/home/kevin/.config/chromium"]
+
+[hooks.state]
+
+[hooks.state."/home/kevin/.codex/hooks.json:pre_tool_use:0:0"]
+trusted_hash = "sha256:33153c88ce09e9a5b899b9cb33dd23382be394a3e1cdb421e44e0b3778e8bdf2"
+
+[hooks.state."/home/kevin/.codex/hooks.json:permission_request:0:0"]
+trusted_hash = "sha256:bd2c29369e47a438a3f2c1c18896d7bd86ce58c0eb5542f1c3b879e427f92fc9"
+
+[hooks.state."/home/kevin/.codex/hooks.json:post_tool_use:0:0"]
+trusted_hash = "sha256:a452131ceaecacb08404d1a8d49d85315fdf109905d152859c32b538c9002f93"
+
+[hooks.state."/home/kevin/.codex/hooks.json:session_start:0:0"]
+trusted_hash = "sha256:d853ef9fbaf2ff5c8504bf2463675664aaf29a8016c6a35293a6ddc053b4f030"
+
+[hooks.state."/home/kevin/.codex/hooks.json:user_prompt_submit:0:0"]
+trusted_hash = "sha256:5383e8af0fe09d96df4e6d0f5f3edaec15485d6162a1a749b5c69e7242eb0478"
+
+[hooks.state."/home/kevin/.codex/hooks.json:subagent_start:0:0"]
+trusted_hash = "sha256:269737162a0cf2b29b3e40df23411c02a8bbdeb5f471243c924dac116624cdcf"
+
+[hooks.state."/home/kevin/.codex/hooks.json:subagent_stop:0:0"]
+trusted_hash = "sha256:62ff9ef7fcca3784011e955f35ee3612b11168b2f62bd772f08adefb918d34be"
+
+[hooks.state."/home/kevin/.codex/hooks.json:stop:0:0"]
+trusted_hash = "sha256:1ae8ee19d95298f7bc4821368a7d4600b9f9d36c68695812c19419b28b5ad53e"
+
+[hooks.state."/home/kevin/.codex/hooks.json:session_start:1:0"]
+trusted_hash = "sha256:cbcf65fe83d3a3769520858bbc0a1d3749d440100c1c6290dc857a57d58b6682"
+
+[hooks.state."/home/kevin/.codex/hooks.json:post_tool_use:1:0"]
+trusted_hash = "sha256:45f74892434cac711650bbb573cb6d3d048d472e76b93c5bf5f21e3fc62ed176"
+
+[hooks.state."/home/kevin/.codex/hooks.json:stop:1:0"]
+trusted_hash = "sha256:b409a8936964e951e45aef9c4bd3afc9f8783b4e5692f9ebe329851081c26747"
+
+[features]
+hooks = true
+memories = true
+prevent_idle_sleep = true
+
+[memories]
+generate_memories = true
+use_memories = true
