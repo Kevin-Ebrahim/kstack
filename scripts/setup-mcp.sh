@@ -2,7 +2,7 @@
 set -euo pipefail
 
 if [[ ${1:-} == --help || ${1:-} == -h ]]; then
-  printf 'Usage: %s\nConfigure Serena, Context7 and optionally Playwright for Codex.\n' "${0##*/}"
+  printf 'Usage: %s\nConfigure Serena, Context7, Chrome Live and optionally Playwright for Codex.\n' "${0##*/}"
   exit 0
 fi
 if (( $# )); then
@@ -41,6 +41,13 @@ printf '\nContext7 will open a login flow and configure Codex.\n'
 printf 'Press Enter to continue, or Ctrl+C to stop. '
 read -r
 npx -y ctx7 setup --codex --mcp --stdio -y
+
+if codex mcp get chrome-live >/dev/null 2>&1; then
+  printf '\nChrome Live is already registered in Codex; leaving its configuration unchanged.\n'
+else
+  codex mcp add chrome-live -- npx -y chrome-devtools-mcp@latest \
+    --autoConnect --userDataDir="$HOME/.config/chromium"
+fi
 
 if codex mcp get playwright >/dev/null 2>&1; then
   printf '\nPlaywright is already registered in Codex; leaving its configuration unchanged.\n'

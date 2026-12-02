@@ -82,8 +82,8 @@ To remove kstack's global instructions, first check that the destination `AGENTS
 
 Install Codex, `uv`, and Node.js 22.13 or newer with `npx`. [uv installation guide](https://docs.astral.sh/uv/)
 
-Run `./scripts/setup-mcp.sh` in a terminal. The script installs Serena if needed, starts the Context7 login, and asks whether to register Playwright. It reuses existing Serena and Playwright registrations.
+Run `./scripts/setup-mcp.sh` in a terminal. The script installs Serena if needed, starts the Context7 login, registers Chrome Live using `~/.config/chromium`, and asks whether to register Playwright. It reuses existing Serena, Chrome Live and Playwright registrations.
 
 Restart Codex and run `/mcp` to check the registrations. Serena language servers and Playwright browsers may need extra setup.
 
-If you registered all three servers, run `./scripts/remove-mcp.sh` to remove them. To remove one registration, pass `serena`, `context7`, or `playwright`. Restart Codex after removal.
+If you registered all four servers, run `./scripts/remove-mcp.sh` to remove them. To remove one registration, pass `serena`, `context7`, `chrome-live`, or `playwright`. Restart Codex after removal.
