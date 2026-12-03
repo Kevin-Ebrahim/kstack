@@ -18,6 +18,11 @@ Follow the skill the user names or the active workflow calls. Otherwise, when av
 - Never push unless requested. Creating a PR authorizes pushing its branch, not merging.
 - Ask permission before destructive Git operations, rewriting shared history, or discarding changes.
 
+## Herdr worktrees
+
+- When a project needs local files in new Herdr worktrees, use the `herdr-worktreeinclude` plugin and list the required paths or patterns in `.worktreeinclude` at the primary checkout root.
+- Use a leading `/` to anchor a pattern, such as `/.env`, `/.env.*`, or `/apps/backend/.env`. Keep the source files Git-ignored and verify with `git check-ignore -- <path>`.
+
 ## Pull requests
 
 - Reuse existing PRs for the same branch rather than creating duplicates.
