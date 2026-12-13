@@ -74,12 +74,12 @@ Use `$ask-emil` to choose a workflow. Use `$prototype` for Emil's UI variants an
 
 ## Watermarks remover
 
-The kstack installer also clones [watermarks-remover](https://github.com/guillaumemeyer/watermarks-remover) into `~/.local/share/kstack/watermarks-remover` and installs its two Codex skills. Repeated runs reuse the checkout and preserve existing skills. To update them, use the upstream installer.
+The kstack installer also clones [watermarks-remover](https://github.com/guillaumemeyer/watermarks-remover) into `~/Repos/watermarks-remover` and installs its two Codex skills. Repeated runs reuse the checkout and preserve existing skills. To update them, use the upstream installer.
 
 `$clean-user-facing-text` handles text without a service. To use `$remove-ai-marks` for supported files, start its local service and keep the terminal open:
 
 ```bash
-cd ~/.local/share/kstack/watermarks-remover
+cd ~/Repos/watermarks-remover
 make serve
 ```
 

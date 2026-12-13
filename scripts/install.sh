@@ -21,7 +21,7 @@ with_impeccable=false
 with_matt_pocock=false
 with_emil_global=false
 emil_project=
-watermarks_checkout=$HOME/.local/share/kstack/watermarks-remover
+watermarks_checkout=$HOME/Repos/watermarks-remover
 watermarks_url=https://github.com/guillaumemeyer/watermarks-remover.git
 while [[ ${1:-} == -* ]]; do
   case "$1" in
