@@ -4,11 +4,7 @@
 
 Run `./scripts/install.sh --dry-run` from the kstack checkout to preview the install. Run `./scripts/install.sh` to apply it.
 
-The installer links skills into `~/.agents/skills` and links `AGENTS.md` into `~/.codex/AGENTS.md`. If you set `CODEX_HOME`, it uses `$CODEX_HOME/AGENTS.md`. To override either default, pass the skills directory first and the instructions file second.
-
-```bash
-./scripts/install.sh /path/to/skills /path/to/AGENTS.md
-```
+The installer links skills into `~/.agents/skills` and links `AGENTS.md` into `~/.codex/AGENTS.md`. If you set `CODEX_HOME`, it uses `$CODEX_HOME/AGENTS.md`.
 
 The installer reuses matching symlinks. A conflicting skill name or backup stops the install before it writes any links. The installer moves any prior instructions file to `AGENTS.md.kstack-backup` before linking kstack's copy.
 
@@ -28,18 +24,11 @@ After checking the list, run the upgrade.
 ./scripts/install.sh --upgrade
 ```
 
-The upgrade links new skills and removes retired skill symlinks that belong to this checkout. If you used custom install paths, pass the same paths after `--upgrade`.
+The upgrade links new skills and removes retired skill symlinks that belong to this checkout.
 
-## Optional upstream libraries
+## Included libraries
 
-Add the flags for the libraries you want. This example previews a global install of all three for Codex.
-
-```bash
-./scripts/install.sh --dry-run --with-matt-pocock --with-impeccable \
-  --with-emil-global
-```
-
-Review the commands and destinations, then drop `--dry-run` to install. For a project-only install of Emil's skills, use `--with-emil /path/to/ui-project`. Open a new Codex session after installation.
+Every install and upgrade runs the global installers for Matt Pocock's plugin, Impeccable and Emil Kowalski's skills. Open a new Codex session after installation.
 
 Use the commands below to install each library on its own.
 

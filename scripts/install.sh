@@ -2,221 +2,124 @@
 set -euo pipefail
 
 usage() {
-  printf 'Usage: %s [options] [skills-directory] [agents-file]\n' "${0##*/}"
-  printf 'Symlink kstack skills into ~/.agents/skills (or skills-directory).\n'
-  printf 'Link AGENTS.md into ${CODEX_HOME:-~/.codex}/AGENTS.md (or agents-file).\n'
-  printf 'Skill name conflicts stop the install before it writes any links.\n'
-  printf '\nOptions:\n'
-  printf '  --dry-run            Preview link changes and upstream commands.\n'
-  printf '  --upgrade            Also remove retired skill links from this checkout.\n'
-  printf '  --with-impeccable    Install Impeccable globally for Codex.\n'
-  printf '  --with-matt-pocock   Install Matt Pocock’s Codex plugin.\n'
-  printf '  --with-emil DIR      Install Emil Kowalski’s skills in project DIR.\n'
-  printf '  --with-emil-global   Install Emil Kowalski’s skills globally for Codex.\n'
+  cat <<HELP
+Usage: ${0##*/} [--dry-run] [--upgrade]
+Install kstack, Impeccable, Matt Pocock's plugin, Emil Kowalski's skills
+and watermarks-remover globally for Codex.
+  --dry-run  Preview changes without writing files.
+  --upgrade  Also remove retired kstack links from this checkout.
+HELP
+}
+
+fail() {
+  printf '%s\n' "$1" >&2
+  exit 1
+}
+
+exists() {
+  [[ -e $1 || -L $1 ]]
+}
+
+run() {
+  if "$dry_run"; then
+    printf 'Would run:'
+    printf ' %q' "$@"
+    printf '\n'
+  else
+    "$@"
+  fi
 }
 
 dry_run=false
 upgrade=false
-with_impeccable=false
-with_matt_pocock=false
-with_emil_global=false
-emil_project=
-watermarks_checkout=$HOME/Repos/watermarks-remover
-watermarks_url=https://github.com/guillaumemeyer/watermarks-remover.git
-while [[ ${1:-} == -* ]]; do
-  case "$1" in
-    --help|-h) usage; exit 0 ;;
+for arg in "$@"; do
+  case "$arg" in
+    -h|--help) usage; exit 0 ;;
     --dry-run) dry_run=true ;;
     --upgrade) upgrade=true ;;
-    --with-impeccable) with_impeccable=true ;;
-    --with-matt-pocock) with_matt_pocock=true ;;
-    --with-emil-global) with_emil_global=true ;;
-    --with-emil)
-      if [[ -z ${2:-} || $2 == -* ]]; then
-        printf 'Pass a project directory after --with-emil.\n' >&2
-        exit 2
-      fi
-      emil_project=$2
-      shift
-      ;;
     *) usage >&2; exit 2 ;;
   esac
-  shift
 done
-if (( $# > 2 )); then
-  usage >&2
-  exit 2
-fi
 
-if [[ -n $emil_project ]]; then
-  if [[ ! -d $emil_project ]]; then
-    printf 'Emil project directory does not exist: %s\n' "$emil_project" >&2
-    exit 1
-  fi
-  emil_project=$(realpath -- "$emil_project")
-fi
+script=$(realpath -- "${BASH_SOURCE[0]}")
+repo=$(dirname -- "$(dirname -- "$script")")
+skills=$HOME/.agents/skills
+agents=${CODEX_HOME:-$HOME/.codex}/AGENTS.md
+backup=$agents.kstack-backup
+watermarks=$HOME/Repos/watermarks-remover
+url=https://github.com/guillaumemeyer/watermarks-remover.git
+text_skills=(clean-user-facing-text remove-ai-marks)
 
-if [[ -e $watermarks_checkout || -L $watermarks_checkout ]]; then
-  if [[ ! -d $watermarks_checkout/.git ]] || [[ $(git -C "$watermarks_checkout" remote get-url origin 2>/dev/null || true) != "$watermarks_url" ]] || [[ ! -f $watermarks_checkout/install_skill.py || ! -f $watermarks_checkout/skills/clean-user-facing-text/SKILL.md || ! -f $watermarks_checkout/skills/remove-ai-marks/SKILL.md ]]; then
-    printf 'Cannot reuse watermarks-remover checkout: %s\n' "$watermarks_checkout" >&2
-    exit 1
-  fi
-fi
-
+# Check dependencies and conflicts before changing any links.
 if ! "$dry_run"; then
-  if ! command -v python3 >/dev/null || ! command -v git >/dev/null; then
-    printf 'Python 3 and Git are required to install watermarks-remover skills.\n' >&2
-    exit 1
-  fi
-  if { "$with_impeccable" || "$with_emil_global" || [[ -n $emil_project ]]; } && ! command -v npx >/dev/null; then
-    printf 'npx is required to install Impeccable or Emil Kowalski’s skills.\n' >&2
-    exit 1
-  fi
-  if "$with_matt_pocock" && ! command -v codex >/dev/null; then
-    printf 'The Codex CLI is required to install Matt Pocock’s plugin.\n' >&2
-    exit 1
-  fi
+  for tool in git python3 npx codex; do
+    command -v "$tool" >/dev/null || fail "Missing required command: $tool"
+  done
 fi
 
-script_path=$(realpath -- "${BASH_SOURCE[0]}")
-repo_dir=$(dirname -- "$(dirname -- "$script_path")")
-destination=${1:-"$HOME/.agents/skills"}
-agents_file=${2:-"${CODEX_HOME:-$HOME/.codex}/AGENTS.md"}
-agents_backup=$agents_file.kstack-backup
-if [[ ! -f $repo_dir/AGENTS.md ]]; then
-  printf 'Missing source: %s/AGENTS.md\n' "$repo_dir" >&2
-  exit 1
+if exists "$watermarks"; then
+  [[ -d $watermarks/.git && -f $watermarks/install_skill.py &&
+     $(git -C "$watermarks" remote get-url origin) == "$url" ]] ||
+    fail "Cannot reuse watermarks-remover checkout: $watermarks"
+  for name in "${text_skills[@]}"; do
+    [[ -f $watermarks/skills/$name/SKILL.md ]] || fail "Missing watermarks-remover skill: $name"
+  done
 fi
-if [[ ! -L $agents_file || ! $agents_file -ef $repo_dir/AGENTS.md ]]; then
-  if [[ -d $agents_file && ! -L $agents_file ]]; then
-    printf 'AGENTS.md destination is a directory: %s\n' "$agents_file" >&2
-    exit 1
+
+[[ -f $repo/AGENTS.md ]] || fail "Missing source: $repo/AGENTS.md"
+for dir in "$skills" "${agents%/*}"; do
+  if exists "$dir" && [[ ! -d $dir ]]; then
+    fail "Not a directory: $dir"
   fi
-  if [[ -e $agents_file || -L $agents_file ]] && [[ -e $agents_backup || -L $agents_backup ]]; then
-    printf 'Existing backup would be overwritten: %s\n' "$agents_backup" >&2
-    exit 1
-  fi
+done
+link_agents=true
+if [[ -L $agents && $agents -ef $repo/AGENTS.md ]]; then
+  link_agents=false
+elif exists "$agents"; then
+  [[ ! -d $agents || -L $agents ]] || fail "Destination is a directory: $agents"
+  ! exists "$backup" || fail "Existing backup would be overwritten: $backup"
 fi
+
 shopt -s nullglob
-skill_files=("$repo_dir"/skills/*/SKILL.md)
-if (( ${#skill_files[@]} == 0 )); then
-  printf 'No skills found in %s/skills\n' "$repo_dir" >&2
-  exit 1
-fi
-
-if [[ -e $destination || -L $destination ]] && [[ ! -d $destination ]]; then
-  printf 'Destination is not a directory: %s\n' "$destination" >&2
-  exit 1
-fi
-new_skills=()
-unchanged=0
-has_conflicts=false
-for skill_file in "${skill_files[@]}"; do
-  source_dir=${skill_file%/SKILL.md}
-  name=${source_dir##*/}
-  target=$destination/$name
-
-  if [[ -L $target && $target -ef $source_dir ]]; then
-    unchanged=$((unchanged + 1))
-  elif [[ -e $target || -L $target ]]; then
-    printf 'Skill name conflict: %s\n' "$target" >&2
-    has_conflicts=true
-  else
-    new_skills+=("$source_dir")
-  fi
-done
-if "$has_conflicts"; then
-  exit 1
-fi
-
-if ! "$dry_run"; then
-  mkdir -p -- "$destination"
-fi
-for source_dir in "${new_skills[@]}"; do
-  target=$destination/${source_dir##*/}
-  if "$dry_run"; then
-    printf 'Would link: %s -> %s\n' "$target" "$source_dir"
-  else
-    ln -sT -- "$source_dir" "$target"
-    printf 'Linked: %s\n' "$target"
-  fi
+files=("$repo"/skills/*/SKILL.md)
+(( ${#files[@]} )) || fail "No skills found in $repo/skills"
+pending=()
+for file in "${files[@]}"; do
+  source_dir=${file%/SKILL.md}
+  target=$skills/${source_dir##*/}
+  [[ -L $target && $target -ef $source_dir ]] && continue
+  ! exists "$target" || fail "Skill name conflict: $target"
+  pending+=("$source_dir")
 done
 
-if [[ -L $agents_file && $agents_file -ef $repo_dir/AGENTS.md ]]; then
-  printf 'Already linked: %s\n' "$agents_file"
-elif "$dry_run"; then
-  if [[ -e $agents_file || -L $agents_file ]]; then
-    printf 'Would back up: %s -> %s\n' "$agents_file" "$agents_backup"
+run mkdir -p -- "$skills" "${agents%/*}"
+for source_dir in "${pending[@]}"; do
+  run ln -sT -- "$source_dir" "$skills/${source_dir##*/}"
+done
+if "$link_agents"; then
+  if exists "$agents"; then
+    run mv -T -- "$agents" "$backup"
   fi
-  printf 'Would link: %s -> %s/AGENTS.md\n' "$agents_file" "$repo_dir"
-else
-  mkdir -p -- "$(dirname -- "$agents_file")"
-  if [[ -e $agents_file || -L $agents_file ]]; then
-    mv -T -- "$agents_file" "$agents_backup"
-    printf 'Backed up: %s\n' "$agents_backup"
-  fi
-  ln -sT -- "$repo_dir/AGENTS.md" "$agents_file"
-  printf 'Linked: %s\n' "$agents_file"
-fi
-
-if "$dry_run"; then
-  printf 'Dry run: %d kstack skills to link, %d already linked.\n' "${#new_skills[@]}" "$unchanged"
-else
-  printf 'Installed %d kstack skill links. %d already linked.\n' "${#new_skills[@]}" "$unchanged"
+  run ln -sT -- "$repo/AGENTS.md" "$agents"
 fi
 
 if "$upgrade"; then
-  cleanup_args=(--stale-only)
-  if "$dry_run"; then
-    cleanup_args+=(--dry-run)
-  fi
-  "$repo_dir/scripts/uninstall.sh" "${cleanup_args[@]}" "$destination"
+  cleanup=(--stale-only)
+  if "$dry_run"; then cleanup+=(--dry-run); fi
+  "$repo/scripts/uninstall.sh" "${cleanup[@]}" "$skills"
 fi
 
-run_upstream() {
-  local directory=$1
-  shift
-  if "$dry_run"; then
-    printf 'Would run in %s:' "$directory"
-    printf ' %q' "$@"
-    printf '\n'
-  else
-    (cd -- "$directory" && "$@")
-  fi
-}
+cd -- "$repo"
+run npx --yes impeccable install --providers=codex --scope=global
+run codex plugin marketplace add mattpocock/skills
+run codex plugin add mattpocock-skills@mattpocock
+run npx --yes skills@latest add emilkowalski/skills --global --agent codex --skill '*' --yes
 
-if "$with_impeccable"; then
-  run_upstream "$repo_dir" npx --yes impeccable install --providers=codex --scope=global
+if [[ ! -d $watermarks ]]; then
+  run mkdir -p -- "${watermarks%/*}"
+  run git clone --depth 1 -- "$url" "$watermarks"
 fi
-if "$with_matt_pocock"; then
-  run_upstream "$repo_dir" codex plugin marketplace add mattpocock/skills
-  run_upstream "$repo_dir" codex plugin add mattpocock-skills@mattpocock
-fi
-emil_install=(npx --yes skills@latest add emilkowalski/skills --agent codex --skill '*' --yes)
-if "$with_emil_global"; then
-  run_upstream "$repo_dir" "${emil_install[@]}" --global
-fi
-if [[ -n $emil_project ]]; then
-  run_upstream "$emil_project" "${emil_install[@]}"
-fi
-
-if [[ ! -d $watermarks_checkout ]]; then
-  if "$dry_run"; then
-    printf 'Would clone: %s -> %s\n' "$watermarks_url" "$watermarks_checkout"
-  else
-    mkdir -p -- "$(dirname -- "$watermarks_checkout")"
-    git clone --depth 1 -- "$watermarks_url" "$watermarks_checkout"
-  fi
-else
-  printf 'Using existing watermarks-remover checkout: %s\n' "$watermarks_checkout"
-fi
-for name in clean-user-facing-text remove-ai-marks; do
-  target=$HOME/.agents/skills/$name
-  if [[ -e $target || -L $target ]]; then
-    printf 'Keeping existing skill: %s\n' "$target"
-  elif "$dry_run"; then
-    printf 'Would run in %s: python3 install_skill.py --skill %s --target codex\n' "$watermarks_checkout" "$name"
-  else
-    run_upstream "$watermarks_checkout" python3 install_skill.py --skill "$name" --target codex
-  fi
+for name in "${text_skills[@]}"; do
+  exists "$skills/$name" && continue
+  run python3 "$watermarks/install_skill.py" --skill "$name" --target codex
 done
