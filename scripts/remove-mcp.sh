@@ -2,31 +2,38 @@
 set -euo pipefail
 
 usage() {
-  printf 'Usage: %s [serena|context7|chrome-live|playwright|all]\n' "${0##*/}"
-  printf 'Remove Codex MCP registrations (default: all).\n'
+  cat <<HELP
+Usage: ${0##*/} [--dry-run] [serena|context7|chrome-live|playwright|all]
+Remove one Codex MCP registration or all four by default.
+  --dry-run  Preview removals without changing Codex.
+HELP
 }
 
-case "${1:-all}" in
+dry_run=false
+if [[ ${1-} == --dry-run ]]; then
+  dry_run=true
+  shift
+fi
+if (( $# > 1 )); then usage >&2; exit 2; fi
+case "${1-all}" in
   -h|--help) usage; exit 0 ;;
-  serena|context7|chrome-live|playwright|all) ;;
+  all) servers=(serena context7 chrome-live playwright) ;;
+  serena|context7|chrome-live|playwright) servers=("$1") ;;
   *) usage >&2; exit 2 ;;
 esac
-if (( $# > 1 )); then usage >&2; exit 2; fi
-if ! command -v codex >/dev/null 2>&1; then
-  printf 'Missing prerequisite: codex. Install it and rerun this script.\n' >&2
+
+if ! "$dry_run" && ! command -v codex >/dev/null; then
+  printf "Missing required command: codex\n" >&2
   exit 1
 fi
 
-case "${1:-all}" in
-  serena) codex mcp remove serena ;;
-  context7) codex mcp remove context7 ;;
-  chrome-live) codex mcp remove chrome-live ;;
-  playwright) codex mcp remove playwright ;;
-  all)
-    codex mcp remove serena
-    codex mcp remove context7
-    codex mcp remove chrome-live
-    codex mcp remove playwright
-    ;;
-esac
-printf 'Restart Codex to apply the change. Installed tools, skills and login data remain.\n'
+for server in "${servers[@]}"; do
+  if "$dry_run"; then
+    printf 'Would run: codex mcp remove %s\n' "$server"
+  else
+    codex mcp remove "$server"
+  fi
+done
+if ! "$dry_run"; then
+  printf 'Restart Codex to apply the change. Installed tools, skills and login data remain.\n'
+fi

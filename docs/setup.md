@@ -90,4 +90,4 @@ Run `./scripts/setup-mcp.sh` in a terminal. The script installs Serena if needed
 
 Restart Codex and run `/mcp` to check the registrations. Serena language servers and Playwright browsers may need extra setup.
 
-If you registered all four servers, run `./scripts/remove-mcp.sh` to remove them. To remove one registration, pass `serena`, `context7`, `chrome-live`, or `playwright`. Restart Codex after removal.
+Preview the removal commands with `./scripts/remove-mcp.sh --dry-run`. Run `./scripts/remove-mcp.sh` to remove all four registrations. To remove one registration, pass `serena`, `context7`, `chrome-live`, or `playwright`. Restart Codex after removal.
