@@ -20,6 +20,8 @@ Pick a skill for the task and read its instructions. Skills with the `$mattpococ
 | [in-your-own-words](../../in-your-own-words/SKILL.md) | The user wants the agent to restate its understanding of the goal and underlying problem. |
 | [sharpen](../../sharpen/SKILL.md) | A task or prompt needs clearer thinking and wording within its existing scope. |
 | [unslop](../../unslop/SKILL.md) | Writing needs formulaic AI phrasing removed. |
+| `$clean-user-facing-text` | Audit and clean user-facing prose. [Setup](../../../docs/setup.md#watermarks-remover) |
+| `$remove-ai-marks` | Inspect or clean supported text and files using the watermark remover service. [Setup](../../../docs/setup.md#watermarks-remover) |
 | [ketchup](../../ketchup/SKILL.md) | The current user needs a catch-up on progress and pending decisions. |
 | `$mattpocock-skills:handoff` | Save a temporary handoff document so another agent can resume the task. |
 | [how](../../how/SKILL.md) | Explain code behavior, component relationships, ownership, or where a change belongs. |

@@ -72,6 +72,25 @@ npx skills@latest add emilkowalski/skills --global --agent codex --skill '*' --y
 
 Use `$ask-emil` to choose a workflow. Use `$prototype` for Emil's UI variants and `$mattpocock-skills:prototype` for Matt's engineering prototypes. [Emil's skill guide](https://aiforui.dev/skills)
 
+## Watermarks remover
+
+Clone [watermarks-remover](https://github.com/guillaumemeyer/watermarks-remover) and keep the checkout if you want its file-cleaning service. Install its two Codex skills through kstack:
+
+```bash
+git clone https://github.com/guillaumemeyer/watermarks-remover.git /path/to/watermarks-remover
+./scripts/install.sh --dry-run --with-watermarks /path/to/watermarks-remover
+./scripts/install.sh --with-watermarks /path/to/watermarks-remover
+```
+
+The upstream installer copies the skills into `~/.agents/skills`. Existing skills are kept, including independent installations; use the upstream installer to update them. `$clean-user-facing-text` handles text without a service. `$remove-ai-marks` handles text and supported files, and needs the local service running:
+
+```bash
+cd /path/to/watermarks-remover
+make serve
+```
+
+The service defaults to `http://127.0.0.1:8765`. See the [upstream Codex instructions](https://github.com/guillaumemeyer/watermarks-remover#codex-terminal-and-desktop) for configuration and supported formats. Restart Codex to discover newly installed skills.
+
 ## Uninstall skills
 
 Run `./scripts/uninstall.sh --dry-run` to see which kstack links the script will remove. Run `./scripts/uninstall.sh` to remove them. Pass the skills directory if you installed to a custom path.

@@ -13,6 +13,7 @@ usage() {
   printf '  --with-matt-pocock   Install Matt Pocock’s Codex plugin.\n'
   printf '  --with-emil DIR      Install Emil Kowalski’s skills in project DIR.\n'
   printf '  --with-emil-global   Install Emil Kowalski’s skills globally for Codex.\n'
+  printf '  --with-watermarks DIR Install watermarks-remover skills from its checkout.\n'
 }
 
 dry_run=false
@@ -21,6 +22,7 @@ with_impeccable=false
 with_matt_pocock=false
 with_emil_global=false
 emil_project=
+watermarks_checkout=
 while [[ ${1:-} == -* ]]; do
   case "$1" in
     --help|-h) usage; exit 0 ;;
@@ -29,6 +31,14 @@ while [[ ${1:-} == -* ]]; do
     --with-impeccable) with_impeccable=true ;;
     --with-matt-pocock) with_matt_pocock=true ;;
     --with-emil-global) with_emil_global=true ;;
+    --with-watermarks)
+      if [[ -z ${2:-} || $2 == -* ]]; then
+        printf 'Pass a watermarks-remover checkout after --with-watermarks.\n' >&2
+        exit 2
+      fi
+      watermarks_checkout=$2
+      shift
+      ;;
     --with-emil)
       if [[ -z ${2:-} || $2 == -* ]]; then
         printf 'Pass a project directory after --with-emil.\n' >&2
@@ -54,7 +64,19 @@ if [[ -n $emil_project ]]; then
   emil_project=$(realpath -- "$emil_project")
 fi
 
+if [[ -n $watermarks_checkout ]]; then
+  if [[ ! -f $watermarks_checkout/install_skill.py || ! -f $watermarks_checkout/skills/clean-user-facing-text/SKILL.md || ! -f $watermarks_checkout/skills/remove-ai-marks/SKILL.md ]]; then
+    printf 'Invalid watermarks-remover checkout: %s\n' "$watermarks_checkout" >&2
+    exit 1
+  fi
+  watermarks_checkout=$(realpath -- "$watermarks_checkout")
+fi
+
 if ! "$dry_run"; then
+  if [[ -n $watermarks_checkout ]] && ! command -v python3 >/dev/null; then
+    printf 'Python 3 is required to install watermarks-remover skills.\n' >&2
+    exit 1
+  fi
   if { "$with_impeccable" || "$with_emil_global" || [[ -n $emil_project ]]; } && ! command -v npx >/dev/null; then
     printf 'npx is required to install Impeccable or Emil Kowalski’s skills.\n' >&2
     exit 1
@@ -185,4 +207,15 @@ if "$with_emil_global"; then
 fi
 if [[ -n $emil_project ]]; then
   run_upstream "$emil_project" "${emil_install[@]}"
+fi
+
+if [[ -n $watermarks_checkout ]]; then
+  for name in clean-user-facing-text remove-ai-marks; do
+    target=$HOME/.agents/skills/$name
+    if [[ -e $target || -L $target ]]; then
+      printf 'Keeping existing skill: %s\n' "$target"
+    else
+      run_upstream "$watermarks_checkout" python3 install_skill.py --skill "$name" --target codex
+    fi
+  done
 fi
