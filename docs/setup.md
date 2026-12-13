@@ -74,20 +74,16 @@ Use `$ask-emil` to choose a workflow. Use `$prototype` for Emil's UI variants an
 
 ## Watermarks remover
 
-Clone [watermarks-remover](https://github.com/guillaumemeyer/watermarks-remover) and keep the checkout if you want its file-cleaning service. Install its two Codex skills through kstack:
+The kstack installer also clones [watermarks-remover](https://github.com/guillaumemeyer/watermarks-remover) into `~/.local/share/kstack/watermarks-remover` and installs its two Codex skills. Repeated runs reuse the checkout and preserve existing skills. To update them, use the upstream installer.
+
+`$clean-user-facing-text` handles text without a service. To use `$remove-ai-marks` for supported files, start its local service and keep the terminal open:
 
 ```bash
-git clone https://github.com/guillaumemeyer/watermarks-remover.git /path/to/watermarks-remover
-./scripts/install.sh --dry-run --with-watermarks /path/to/watermarks-remover
-./scripts/install.sh --with-watermarks /path/to/watermarks-remover
-```
-
-The upstream installer copies the skills into `~/.agents/skills`. Existing skills are kept, including independent installations; use the upstream installer to update them. `$clean-user-facing-text` handles text without a service. `$remove-ai-marks` handles text and supported files, and needs the local service running:
-
-```bash
-cd /path/to/watermarks-remover
+cd ~/.local/share/kstack/watermarks-remover
 make serve
 ```
+
+Plain-text cleaning through the service also requires configured rewrite models; see the upstream documentation for their setup.
 
 The service defaults to `http://127.0.0.1:8765`. See the [upstream Codex instructions](https://github.com/guillaumemeyer/watermarks-remover#codex-terminal-and-desktop) for configuration and supported formats. Restart Codex to discover newly installed skills.
 

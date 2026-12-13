@@ -13,7 +13,6 @@ usage() {
   printf '  --with-matt-pocock   Install Matt Pocock’s Codex plugin.\n'
   printf '  --with-emil DIR      Install Emil Kowalski’s skills in project DIR.\n'
   printf '  --with-emil-global   Install Emil Kowalski’s skills globally for Codex.\n'
-  printf '  --with-watermarks DIR Install watermarks-remover skills from its checkout.\n'
 }
 
 dry_run=false
@@ -22,7 +21,8 @@ with_impeccable=false
 with_matt_pocock=false
 with_emil_global=false
 emil_project=
-watermarks_checkout=
+watermarks_checkout=$HOME/.local/share/kstack/watermarks-remover
+watermarks_url=https://github.com/guillaumemeyer/watermarks-remover.git
 while [[ ${1:-} == -* ]]; do
   case "$1" in
     --help|-h) usage; exit 0 ;;
@@ -31,14 +31,6 @@ while [[ ${1:-} == -* ]]; do
     --with-impeccable) with_impeccable=true ;;
     --with-matt-pocock) with_matt_pocock=true ;;
     --with-emil-global) with_emil_global=true ;;
-    --with-watermarks)
-      if [[ -z ${2:-} || $2 == -* ]]; then
-        printf 'Pass a watermarks-remover checkout after --with-watermarks.\n' >&2
-        exit 2
-      fi
-      watermarks_checkout=$2
-      shift
-      ;;
     --with-emil)
       if [[ -z ${2:-} || $2 == -* ]]; then
         printf 'Pass a project directory after --with-emil.\n' >&2
@@ -64,17 +56,16 @@ if [[ -n $emil_project ]]; then
   emil_project=$(realpath -- "$emil_project")
 fi
 
-if [[ -n $watermarks_checkout ]]; then
-  if [[ ! -f $watermarks_checkout/install_skill.py || ! -f $watermarks_checkout/skills/clean-user-facing-text/SKILL.md || ! -f $watermarks_checkout/skills/remove-ai-marks/SKILL.md ]]; then
-    printf 'Invalid watermarks-remover checkout: %s\n' "$watermarks_checkout" >&2
+if [[ -e $watermarks_checkout || -L $watermarks_checkout ]]; then
+  if [[ ! -d $watermarks_checkout/.git ]] || [[ $(git -C "$watermarks_checkout" remote get-url origin 2>/dev/null || true) != "$watermarks_url" ]] || [[ ! -f $watermarks_checkout/install_skill.py || ! -f $watermarks_checkout/skills/clean-user-facing-text/SKILL.md || ! -f $watermarks_checkout/skills/remove-ai-marks/SKILL.md ]]; then
+    printf 'Cannot reuse watermarks-remover checkout: %s\n' "$watermarks_checkout" >&2
     exit 1
   fi
-  watermarks_checkout=$(realpath -- "$watermarks_checkout")
 fi
 
 if ! "$dry_run"; then
-  if [[ -n $watermarks_checkout ]] && ! command -v python3 >/dev/null; then
-    printf 'Python 3 is required to install watermarks-remover skills.\n' >&2
+  if ! command -v python3 >/dev/null || ! command -v git >/dev/null; then
+    printf 'Python 3 and Git are required to install watermarks-remover skills.\n' >&2
     exit 1
   fi
   if { "$with_impeccable" || "$with_emil_global" || [[ -n $emil_project ]]; } && ! command -v npx >/dev/null; then
@@ -209,13 +200,23 @@ if [[ -n $emil_project ]]; then
   run_upstream "$emil_project" "${emil_install[@]}"
 fi
 
-if [[ -n $watermarks_checkout ]]; then
-  for name in clean-user-facing-text remove-ai-marks; do
-    target=$HOME/.agents/skills/$name
-    if [[ -e $target || -L $target ]]; then
-      printf 'Keeping existing skill: %s\n' "$target"
-    else
-      run_upstream "$watermarks_checkout" python3 install_skill.py --skill "$name" --target codex
-    fi
-  done
+if [[ ! -d $watermarks_checkout ]]; then
+  if "$dry_run"; then
+    printf 'Would clone: %s -> %s\n' "$watermarks_url" "$watermarks_checkout"
+  else
+    mkdir -p -- "$(dirname -- "$watermarks_checkout")"
+    git clone --depth 1 -- "$watermarks_url" "$watermarks_checkout"
+  fi
+else
+  printf 'Using existing watermarks-remover checkout: %s\n' "$watermarks_checkout"
 fi
+for name in clean-user-facing-text remove-ai-marks; do
+  target=$HOME/.agents/skills/$name
+  if [[ -e $target || -L $target ]]; then
+    printf 'Keeping existing skill: %s\n' "$target"
+  elif "$dry_run"; then
+    printf 'Would run in %s: python3 install_skill.py --skill %s --target codex\n' "$watermarks_checkout" "$name"
+  else
+    run_upstream "$watermarks_checkout" python3 install_skill.py --skill "$name" --target codex
+  fi
+done
