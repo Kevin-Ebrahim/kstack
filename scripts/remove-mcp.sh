@@ -3,8 +3,8 @@ set -euo pipefail
 
 usage() {
   cat <<HELP
-Usage: ${0##*/} [--dry-run] [serena|context7|chrome-live|playwright|all]
-Remove one Codex MCP registration or all four by default.
+Usage: ${0##*/} [--dry-run] [context7|chrome-live|playwright|all]
+Remove one Codex MCP registration or all three by default.
   --dry-run  Preview removals without changing Codex.
 HELP
 }
@@ -17,8 +17,8 @@ fi
 if (( $# > 1 )); then usage >&2; exit 2; fi
 case "${1-all}" in
   -h|--help) usage; exit 0 ;;
-  all) servers=(serena context7 chrome-live playwright) ;;
-  serena|context7|chrome-live|playwright) servers=("$1") ;;
+  all) servers=(context7 chrome-live playwright) ;;
+  context7|chrome-live|playwright) servers=("$1") ;;
   *) usage >&2; exit 2 ;;
 esac
 

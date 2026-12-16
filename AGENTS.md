@@ -67,15 +67,6 @@ Keep subjects specific and concise. Add a commit body when the reasoning, tradeo
 - Preserve names required by operating systems, apps, projects, and existing integrations.
 - Follow repository-specific conventions for project contents. Before renaming existing items, check and maintain dependent paths and avoid overwriting files.
 
-## Serena project workflow
-
-- Use Serena only for large or complex codebases (approximately 50,000+ source lines). Consider architectural complexity, not just size.
-- Estimate size with `tokei .` when available, excluding dependencies and generated code. Do not install tools solely for this check.
-- For qualifying projects, call `initial_instructions`, activate the repository root, and check `get_current_config`.
-- If setup is needed, use `serena project create`. Preserve existing settings and configure relevant languages and language servers.
-- Prefer Serena for symbol navigation, references, and refactoring where useful; supplement with standard search, shell tools, and tests.
-- Onboard established projects when beneficial. Keep memories concise, accurate, and updated after significant changes when authorized.
-
 ## Context7
 Use Context7 for current library, framework, SDK, API, CLI, and cloud service documentation, including setup, configuration, migrations, and API-specific debugging. Prefer it to web search, even for familiar tools. Skip it for general programming concepts and code work unrelated to library or platform APIs.
 

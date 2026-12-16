@@ -131,10 +131,6 @@ args = ["@playwright/mcp@latest", "--executable-path", "/usr/bin/chromium"]
 command = "npx"
 args = ["chrome-devtools-mcp@latest", "--executablePath", "/usr/bin/chromium"]
 
-[mcp_servers.serena]
-command = "serena"
-args = ["start-mcp-server", "--context=codex", "--project-from-cwd"]
-
 [mcp_servers.blender]
 command = "uvx"
 args = ["--python", "3.11", "blender-mcp@1.9.1"]
