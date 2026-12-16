@@ -75,7 +75,21 @@ Use these anchors when scoring. Follow the user's requested format.
 Explain changed scores with fresh evidence. Never deduct points for missing
 coverage or award a pass to an unseen state. Report coverage gaps separately.
 
-Recommend the smallest correction that addresses the cause. Check shared
-metrics before suggesting per-icon offsets. Distinguish measured displacement
-from a proposed adjustment. If asked to implement, compare matched before
-and after captures at both scales and check unaffected siblings.
+## Fix the root cause
+
+Trace each visible defect to the first place the rendering goes wrong.
+A glyph sitting 1 px high tells you where it landed. It does not tell you
+to move it down 1 px. Compare other glyphs in the same control and the same
+glyph in other controls to isolate the cause.
+
+Recommend and, when authorized, fix the defect where it originates, even
+when that requires changing a shared component. Never compensate at the
+call site for incorrect layout, font metrics or scaling. Use a glyph-specific
+optical adjustment only when the artwork itself warrants it.
+
+If the cause is uncertain, state what remains unknown and the next check
+that would distinguish the likely causes. Keep proposed fixes separate
+from confirmed findings.
+
+After a fix, compare matched before and after captures at both scales.
+Verify the original failure and check other consumers of any shared change.
