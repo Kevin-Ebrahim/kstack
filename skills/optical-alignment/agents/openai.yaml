@@ -1,0 +1,3 @@
+interface:
+  display_name: "Optical Alignment"
+  short_description: "Audit rendered UI spacing and optical alignment"

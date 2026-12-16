@@ -56,6 +56,8 @@ Pick a skill for the task and read its instructions. Skills with the `$mattpococ
 
 ## Interface design and quality
 
+Use [optical-alignment](../../optical-alignment/SKILL.md) to assess spacing, glyph placement and visual balance across UI states and display scales.
+
 Use [audit-transitions](../../audit-transitions/SKILL.md) to check each step of a browser flow for blank frames, loading flashes and layout jumps.
 Use [chrome-live-repro](../../chrome-live-repro/SKILL.md) when reproducing a browser bug depends on focus, timing, action order, or the state of an open Chromium tab.
 
