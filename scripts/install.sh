@@ -4,7 +4,7 @@ set -euo pipefail
 usage() {
   cat <<HELP
 Usage: ${0##*/} [--dry-run] [--upgrade]
-Install kstack, Impeccable, Matt Pocock's plugin, Emil Kowalski's skills
+Install kstack, Matt Pocock's plugin, Emil Kowalski's skills
 and watermarks-remover globally for Codex.
   --dry-run  Preview changes without writing files.
   --upgrade  Also remove retired kstack links from this checkout.
@@ -110,7 +110,6 @@ if "$upgrade"; then
 fi
 
 cd -- "$repo"
-run npx --yes impeccable install --providers=codex --scope=global
 run codex plugin marketplace add mattpocock/skills
 run codex plugin add mattpocock-skills@mattpocock
 run npx --yes skills@latest add emilkowalski/skills --global --agent codex --skill '*' --yes

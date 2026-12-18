@@ -28,7 +28,7 @@ The upgrade links new skills and removes retired skill symlinks that belong to t
 
 ## Included libraries
 
-Every install and upgrade runs the global installers for Matt Pocock's plugin, Impeccable and Emil Kowalski's skills. Open a new Codex session after installation.
+Every install and upgrade runs the global installers for Matt Pocock's plugin and Emil Kowalski's skills. Open a new Codex session after installation.
 
 Use the commands below to install each library on its own.
 
@@ -42,14 +42,6 @@ codex plugin add mattpocock-skills@mattpocock
 Try `$mattpocock-skills:ask-matt` to choose a workflow. To set up ticketing and project docs, run `$mattpocock-skills:setup-matt-pocock-skills` in the project. [Matt's setup guide](https://github.com/mattpocock/skills#installation-30-second-setup)
 
 Use `$grill` and `$code-review` for kstack's versions. Use `$mattpocock-skills:grill-me` and `$mattpocock-skills:code-review` for Matt's.
-
-## Impeccable
-
-```bash
-npx impeccable install --providers=codex --scope=global
-```
-
-Use `$impeccable` to see its commands or `$impeccable critique` to review an interface. [Impeccable documentation](https://impeccable.style/docs)
 
 ## Emil Kowalski
 

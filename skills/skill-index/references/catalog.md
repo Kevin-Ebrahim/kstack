@@ -34,7 +34,6 @@ Pick a skill for the task and read its instructions. Skills with the `$mattpococ
 | --- | --- |
 | [grill](../../grill/SKILL.md) | The user wants a structured interview to uncover decisions in a plan, design, or idea. |
 | [architect](../../architect/SKILL.md) | A substantial code change needs types, interfaces, and module boundaries worked out. |
-| [plan-eng-review](../../plan-eng-review/SKILL.md) | Review an engineering plan for architecture, failure modes, testing, and performance. |
 | `$mattpocock-skills:improve-codebase-architecture` | Find ways to put more behavior behind simpler module interfaces. Compare the proposals in an HTML report. |
 | [figure-it-out](../../figure-it-out/SKILL.md) | A substantial unusual task needs an execution approach and no narrower workflow fits. |
 | [show-me-your-work](../../show-me-your-work/SKILL.md) | Long-running work needs a reviewable decision and evidence log. |
@@ -60,8 +59,6 @@ Use [optical-alignment](../../optical-alignment/SKILL.md) to assess spacing, gly
 
 Use [audit-transitions](../../audit-transitions/SKILL.md) to check each step of a browser flow for blank frames, loading flashes and layout jumps.
 Use [chrome-live-repro](../../chrome-live-repro/SKILL.md) when reproducing a browser bug depends on focus, timing, action order, or the state of an open Chromium tab.
-
-Use `$impeccable shape` to plan an interface, `$impeccable critique` to review the design, or `$impeccable audit` to check accessibility and other technical issues. Run `$impeccable` for the full command list. [Impeccable setup](../../../docs/setup.md#impeccable)
 
 Use Emil Kowalski's `$break-ui` to test how a component handles data such as long labels or empty lists. [Emil's library setup](../../../docs/setup.md#emil-kowalski)
 
