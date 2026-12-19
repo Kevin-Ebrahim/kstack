@@ -10,14 +10,14 @@ Follow the skill the user names or the active workflow calls. Otherwise, when av
 
 ## Architecture
 
-Use $architect before substantial changes. Consider the complete
+Use `architect before substantial changes`. Consider the complete
 scope of the work, including planned follow-up changes. Revisit
 the design as the implementation evolves.
 
 At meaningful milestones, step back and ask: “Knowing everything
 I know now, would I still build it this way?”
 
-If not, use $principle-redesign-from-first-principles to reconsider
+If not, use `$principle-redesign-from-first-principles` to reconsider
 the design and correct course before continuing.
 
 ## Git and repository hosting
