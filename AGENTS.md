@@ -8,6 +8,18 @@
 
 Follow the skill the user names or the active workflow calls. Otherwise, when available, use `$inline-pr-review` for inline PR comments, `$code-review` for code reviews, and `$grill` when asked to grill the user or run a short discovery interview.
 
+## Architecture
+
+Use $architect before substantial changes. Consider the complete
+scope of the work, including planned follow-up changes. Revisit
+the design as the implementation evolves.
+
+At meaningful milestones, step back and ask: “Knowing everything
+I know now, would I still build it this way?”
+
+If not, use $principle-redesign-from-first-principles to reconsider
+the design and correct course before continuing.
+
 ## Git and repository hosting
 
 - Name branches `<type>/<issue-or-task>` using lowercase, hyphen-separated descriptions; include an issue number when available.
