@@ -12,8 +12,8 @@ cd kstack
 ./scripts/install.sh
 ```
 
-Keep this checkout in place for the skill links. The checkout’s `AGENTS.md` links to your global instructions in `~/.codex/AGENTS.md`.
+Keep this checkout in place for the skill links. Edit your global instructions in `~/.codex/AGENTS.md`.
 
 Open Codex and try `$code-review Review my staged changes`.
 
-[Setup, upgrades, and included libraries](docs/setup.md) · [Codex config reference](docs/codex-config.toml) · [Third-party notices](third-party-notices.md)
+[Setup, upgrades, and included libraries](docs/setup.md) · [Example Codex settings](docs/codex-config.toml) · [Third-party notices](third-party-notices.md)

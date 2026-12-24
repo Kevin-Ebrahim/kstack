@@ -76,7 +76,7 @@ done
 agents=$(realpath -m -- "${agents%/*}")/AGENTS.md
 [[ $agents != "$local_agents" ]] || fail "CODEX_HOME cannot be the checkout root"
 
-# An older install can leave a dangling link when Git moves the tracked file.
+# Older installs linked the global file into the checkout or linked the checkout back.
 legacy=false
 if [[ -L $agents ]]; then
   [[ ! -L $local_agents && $(realpath -m -- "$agents") == "$local_agents" ]] ||
@@ -88,14 +88,11 @@ fi
 
 seed=$template
 if [[ -L $local_agents ]]; then
-  [[ $(realpath -m -- "$local_agents") == "$agents" ]] ||
+  [[ $(readlink -- "$local_agents") == "$agents" ]] ||
     fail "Unexpected instructions symlink: $local_agents"
 elif exists "$local_agents"; then
   [[ -f $local_agents ]] || fail "Expected a regular file: $local_agents"
-  if ! "$legacy" && exists "$agents"; then
-    fail "Both instructions files exist. Reconcile $local_agents and $agents first."
-  fi
-  seed=$local_agents
+  if "$legacy"; then seed=$local_agents; fi
 fi
 
 shopt -s nullglob
@@ -120,8 +117,8 @@ fi
 if "$legacy" || ! exists "$agents"; then
   run cp -T -- "$seed" "$agents"
 fi
-if [[ ! -L $local_agents ]]; then
-  run ln -sfT -- "$agents" "$local_agents"
+if [[ -L $local_agents ]]; then
+  run unlink -- "$local_agents"
 fi
 
 if "$upgrade"; then
