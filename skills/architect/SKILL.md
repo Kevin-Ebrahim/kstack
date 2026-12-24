@@ -1,6 +1,6 @@
 ---
 name: architect
-description: "Sketch types, interfaces, and module boundaries before a substantial change; implement only when the request includes implementation."
+description: "Design data models, interfaces, and module boundaries before substantial changes. Implement only when requested."
 disable-model-invocation: true
 ---
 
@@ -14,9 +14,13 @@ Read the affected code, requirements, repository instructions, tests, and existi
 
 ## Sketch
 
-Write realistic caller usage first, then derive types, signatures, ownership, and module boundaries. Use pseudocode or non-executable sketches until production edits are requested. Compare structurally different candidates when a material design choice is open; do not manufacture alternatives to a constrained mechanical change.
+Sketch realistic caller usage first, then derive types, signatures, and module boundaries. Use pseudocode until production edits are requested. Compare alternatives when a material choice is open.
 
-Check candidates against [design red flags](references/design-red-flags.md). Prefer a small interface that hides meaningful complexity, with one owner per invariant. Record tradeoffs using the [rationale template](references/rationale-template.md), scaled to the task.
+- Choose data structures for the common reads and writes. Use types to rule out invalid states. If two flags must stay in sync, model the valid states and transitions directly. Keep simple branches local when a new abstraction would only move them.
+- Give each invariant one owner. When actors can update the same state concurrently, show what prevents a lost update or isolate their state.
+- For retryable operations, walk through a second run and a restart after each side effect. Compare durable state with the goal, apply only missing changes, and show how to distinguish abandoned work from a live operation.
+
+Check candidates against [design red flags](references/design-red-flags.md). Prefer a small interface that hides meaningful complexity. Record tradeoffs using the [rationale template](references/rationale-template.md), scaled to the task.
 
 Work in the current agent by default. Optional independent perspectives may help a broad design when delegation is available and authorized; no model family or external arena is required.
 
@@ -24,6 +28,6 @@ Work in the current agent by default. Optional independent perspectives may help
 
 A design-only request ends with the proposed shape, alternatives, risks, and next implementation step. If the request includes implementation, proceed within its authorized scope unless the user requested a design checkpoint or a material product decision remains unresolved.
 
-Implement in verifiable increments. Repeated workarounds, contradictory ownership, or unsafe type escapes are evidence that the sketch needs revision. Revisit the relevant assumption, preserve useful work, and propose a scoped redesign; do not discard unrelated edits.
+Implement in verifiable increments. Build shared types or test infrastructure first when later steps depend on them. Repeated workarounds, contradictory ownership, or unsafe type escapes are evidence that the sketch needs revision. Revisit the relevant assumption, preserve useful work and unrelated edits, and propose a scoped redesign.
 
 Report the chosen design, why it fits, what changed if implemented, and the evidence and remaining limits.

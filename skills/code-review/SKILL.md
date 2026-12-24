@@ -1,6 +1,6 @@
 ---
 name: code-review
-description: "Review a diff against requirements and repository standards using independent agents, prioritizing actionable, evidence-backed findings."
+description: "Review a diff against requirements and repository standards. Trace downstream effects and verify potential regressions with independent agents."
 ---
 
 # Code review
@@ -21,14 +21,16 @@ When delegation is available and permitted, launch two independent review agents
 
 If the requested model or reasoning level is unavailable, use the available agent configuration and disclose the substitution. If delegation is unavailable or prohibited, review both perspectives directly and disclose that the review was performed without subagents. Never claim independent review that did not happen.
 
-Trace changed behavior through callers, data boundaries, error paths, state transitions, and tests. Look for missing requirements, incorrect behavior, compatibility regressions, and unintended scope changes.
+Trace changed behavior through callers, data boundaries, error paths, state transitions, and tests. Look beyond symbol references for consumers of stored records and serialized messages, including other processes. Check how configuration and startup order affect compatibility. Look for missing requirements and unintended scope changes.
+
+Identify the assumptions that would cause the most harm if wrong. Check them against the actual implementation and pinned versions. Use the smallest authorized test or reproduction that could disprove each one.
 
 Use structural smells such as duplication, speculative abstractions, confusing names, and excessive indirection as investigation prompts. Report them only when they produce a concrete actionable problem; do not turn taste into a mandatory finding.
 
-The coordinating agent checks the actual code and evidence behind the agents' findings, resolving disagreements and removing unsupported or duplicate claims. Validate important claims against code or a focused check when authorized. Separate introduced defects from pre-existing issues. Avoid duplicating findings already enforced by tooling unless the change bypasses or breaks that enforcement.
+The coordinating agent checks the code and evidence behind the agents' findings, resolves disagreements, and removes unsupported or duplicate claims. Separate introduced defects from pre-existing issues. Avoid duplicating findings already enforced by tooling unless the change bypasses or breaks that enforcement.
 
 ## Report
 
 Lead with findings ordered by severity and user impact. Each finding names the location, triggering condition, consequence, requirement or standard affected, and supporting evidence. Merge duplicates across the standards and requirements perspectives.
 
-If no actionable findings survive, say so and describe material coverage or testing gaps. Do not imply that an untested change is proven correct. Do not implement fixes or post the review externally unless requested.
+If no actionable findings survive, say so. Describe material coverage gaps separately from risks you ruled out. For each unverified assumption that matters, name the check that would settle it. Do not implement fixes or post the review externally unless requested.
