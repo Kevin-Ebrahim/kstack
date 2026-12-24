@@ -4,7 +4,7 @@ set -euo pipefail
 usage() {
   cat <<HELP
 Usage: ${0##*/} [--dry-run] [--upgrade]
-Install kstack, Matt Pocock's plugin, Emil Kowalski's skills
+Install kstack, three Matt Pocock skills, Emil Kowalski's skills
 and watermarks-remover globally for Codex.
   --dry-run  Preview changes without writing files.
   --upgrade  Also remove retired kstack links from this checkout.
@@ -131,8 +131,8 @@ if "$upgrade"; then
 fi
 
 cd -- "$repo"
-run codex plugin marketplace add mattpocock/skills
-run codex plugin add mattpocock-skills@mattpocock
+run codex plugin marketplace add "$repo/marketplace"
+run codex plugin add mattpocock-skills@kstack
 run npx --yes skills@latest add emilkowalski/skills --global --agent codex --skill '*' --yes
 
 if [[ ! -d $watermarks ]]; then

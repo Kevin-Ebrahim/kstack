@@ -38,20 +38,29 @@ The upgrade links new skills and removes retired skill symlinks that belong to t
 
 ## Included libraries
 
-Every install and upgrade runs the global installers for Matt Pocock's plugin and Emil Kowalski's skills. Open a new Codex session after installation.
+Every install and upgrade installs the bundled Matt Pocock selection and Emil Kowalski's skills globally. Open a new Codex session after installation.
 
 Use the commands below to install each library on its own.
 
 ## Matt Pocock
 
 ```bash
-codex plugin marketplace add mattpocock/skills
-codex plugin add mattpocock-skills@mattpocock
+codex plugin marketplace add "$PWD/marketplace"
+codex plugin add mattpocock-skills@kstack
 ```
 
-Try `$mattpocock-skills:ask-matt` to choose a workflow. To set up ticketing and project docs, run `$mattpocock-skills:setup-matt-pocock-skills` in the project. [Matt's setup guide](https://github.com/mattpocock/skills#installation-30-second-setup)
+Run these commands from the kstack checkout. The [bundled plugin](../marketplace/mattpocock-skills) updates with kstack and contains three skills you invoke by name.
 
-Use `$grill` and `$code-review` for kstack's versions. Use `$mattpocock-skills:grill-me` and `$mattpocock-skills:code-review` for Matt's.
+- `$mattpocock-skills:improve-codebase-architecture` reviews a codebase and proposes architectural improvements.
+- `$mattpocock-skills:wait-what` explains the previous answer in simpler terms.
+- `$mattpocock-skills:setup-matt-pocock-skills` configures issue tracking and domain docs for a project.
+
+If you previously installed the full plugin through kstack, remove it once to avoid duplicate skill names.
+
+```bash
+codex plugin remove mattpocock-skills@mattpocock
+codex plugin marketplace remove mattpocock
+```
 
 ## Emil Kowalski
 
@@ -61,7 +70,7 @@ To install Emil's skills globally without running the kstack installer, use the 
 npx skills@latest add emilkowalski/skills --global --agent codex --skill '*' --yes
 ```
 
-Use `$ask-emil` to choose a workflow. Use `$prototype` for Emil's UI variants and `$mattpocock-skills:prototype` for Matt's engineering prototypes. [Emil's skill guide](https://aiforui.dev/skills)
+Use `$ask-emil` to choose a workflow and `$prototype` for Emil's UI variants. [Emil's skill guide](https://aiforui.dev/skills)
 
 ## Watermarks remover
 
@@ -81,6 +90,8 @@ The service defaults to `http://127.0.0.1:8765`. See the [upstream Codex instruc
 ## Uninstall skills
 
 Run `./scripts/uninstall.sh --dry-run` to see which kstack links the script will remove. Run `./scripts/uninstall.sh` to remove them. Pass the skills directory if you installed to a custom path.
+
+To remove the bundled plugin, run `codex plugin remove mattpocock-skills@kstack` followed by `codex plugin marketplace remove kstack`.
 
 To disconnect the checkout, remove its `AGENTS.md` symlink. Your global file stays in place. If an older install left an `AGENTS.md.kstack-backup`, compare it with your current instructions before restoring it. Use each upstream library's own tools to manage its installation.
 

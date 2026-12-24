@@ -61,9 +61,9 @@ source = "/home/kevin/.codex/.tmp/bundled-marketplaces/openai-bundled"
 source_type = "local"
 source = "/home/kevin/.cache/codex-runtimes/codex-primary-runtime/plugins/openai-primary-runtime"
 
-[marketplaces.mattpocock]
-source_type = "git"
-source = "https://github.com/mattpocock/skills.git"
+[marketplaces.kstack]
+source_type = "local"
+source = "/home/kevin/Dev/kstack/marketplace"
 
 [plugins."codex-app-tools@openai-bundled"]
 enabled = true
@@ -95,7 +95,7 @@ enabled = true
 [plugins."chrome@openai-bundled"]
 enabled = true
 
-[plugins."mattpocock-skills@mattpocock"]
+[plugins."mattpocock-skills@kstack"]
 enabled = true
 
 [mcp_servers.node_repl]
