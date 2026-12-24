@@ -12,6 +12,12 @@ Invoke a skill by name, for example `$sharpen`. Skills with `policy.allow_implic
 
 You can also ask Codex to read a skill's `SKILL.md` directly from the checkout.
 
+### Show skill descriptions in Codex
+
+The installer leaves skill discovery settings unchanged. To help Codex choose skills by their descriptions, set `omit_skill_descriptions = false` under `[features]` in `~/.codex/config.toml` and restart Codex.
+
+If descriptions are cut short, adjust `max_context_tokens` under `[skills]`. The [reference config](codex-config.toml) uses 7,000 tokens for the initial skill list. Check the result with `codex debug prompt-input` and keep the output private because it includes your session instructions.
+
 ## Upgrade an existing install
 
 If your global `AGENTS.md` still links into this checkout, save any local edits outside the checkout before updating. Git moves the old tracked file to `templates/AGENTS.md`. The installer replaces the old global link with a regular file and creates the reverse link. Restore any saved edits to the global file afterward.

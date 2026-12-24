@@ -31,7 +31,7 @@ composerEnterBehavior = "cmdAlways"
 enabled-reasoning-efforts = ["low", "medium", "high", "xhigh", "ultra", "persistent", "max"]
 selected-avatar-id = "pet_6af815a3172881919c489488f32a9e35"
 git-branch-prefix = ""
-git-worktree-root = "/home/kevin/dev/worktrees"
+git-worktree-root = "/home/kevin/Dev/worktrees"
 worktree-upstream-refresh-mode = "best-effort"
 conversationDetailMode = "STEPS_COMMANDS"
 usePointerCursors = true
@@ -181,9 +181,13 @@ trusted_hash = "sha256:45f74892434cac711650bbb573cb6d3d048d472e76b93c5bf5f21e3fc
 [hooks.state."/home/kevin/.codex/hooks.json:stop:1:0"]
 trusted_hash = "sha256:b409a8936964e951e45aef9c4bd3afc9f8783b4e5692f9ebe329851081c26747"
 
+[skills]
+max_context_tokens = 7000
+
 [features]
 hooks = true
 memories = true
+omit_skill_descriptions = false
 prevent_idle_sleep = true
 
 [memories]
