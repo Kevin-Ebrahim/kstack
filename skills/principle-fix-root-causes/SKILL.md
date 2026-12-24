@@ -1,12 +1,14 @@
 ---
 name: principle-fix-root-causes
-description: "Trace a failure to the first incorrect behavior and fix it within scope, preserving legitimate guards and documented workarounds."
+description: "Trace failures to the first incorrect behavior. When repeated fixes fail, test their shared assumption before trying another."
 disable-model-invocation: true
 ---
 
 # Fix root causes
 
-Trace the observed failure back to the first incorrect decision or missing handling. Reproduce when practical; otherwise distinguish evidence from hypotheses and gather the next discriminating observation.
+Trace the observed failure back to the first incorrect decision or missing handling. Reproduce it when practical and distinguish evidence from hypotheses.
+
+If two fixes based on the same assumption fail the same check, write down that assumption before trying a third. Predict what you would observe if it were false and test that prediction directly. If the assumption fails, look for what the failing cases have in common. If it holds, trace the cause one step further upstream. Use [build the lever](../principle-build-the-lever/SKILL.md) when the check is worth repeating.
 
 Ask whether the triggering state is legitimate. If it can occur, handling it where the contract requires is a real fix. If it should be impossible, investigate its producer rather than hiding the consequence.
 

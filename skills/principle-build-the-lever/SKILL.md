@@ -14,4 +14,4 @@ For repeated transformations, learn from one representative unit, then compare t
 
 If delegation is authorized, share a precise recipe and verification contract while keeping write ownership separate. Keep tooling only when it has continuing value or is needed for review; use temporary scripts for disposable checks and respect project artifact rules.
 
-Use [prove-it-works](../principle-prove-it-works/SKILL.md) to check the actual result and [laziness-protocol](../principle-laziness-protocol/SKILL.md) to keep the tool small.
+Use [prove-it-works](../principle-prove-it-works/SKILL.md) to check the result. If the tool duplicates existing logic or adds options no caller needs, use [simplify](../simplify/SKILL.md).

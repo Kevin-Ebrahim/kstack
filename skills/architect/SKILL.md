@@ -17,7 +17,7 @@ Read the affected code, requirements, repository instructions, tests, and existi
 Sketch realistic caller usage first, then derive types, signatures, and module boundaries. Use pseudocode until production edits are requested. Compare alternatives when a material choice is open.
 
 - Choose data structures for the common reads and writes. Use types to rule out invalid states. If two flags must stay in sync, model the valid states and transitions directly. Keep simple branches local when a new abstraction would only move them.
-- Give each invariant one owner. When actors can update the same state concurrently, show what prevents a lost update or isolate their state.
+- Give each invariant one owner. If multiple actors can write the same state, use [shared state](references/shared-state.md) to decide whether to separate their writes or coordinate them.
 - For retryable operations, walk through a second run and a restart after each side effect. Compare durable state with the goal, apply only missing changes, and show how to distinguish abandoned work from a live operation.
 
 Check candidates against [design red flags](references/design-red-flags.md). Prefer a small interface that hides meaningful complexity. Record tradeoffs using the [rationale template](references/rationale-template.md), scaled to the task.
