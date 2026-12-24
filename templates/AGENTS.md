@@ -20,7 +20,8 @@ If the answer is no, use `$principle-redesign-from-first-principles` to correct 
 
 - Identify the host from Git remotes. For GitHub, use `gh`. If missing, try a user-local install without elevated privileges. Explain blockers and ask me to log in if needed.
 - Name branches `<type>/<issue-or-task>` using lowercase, hyphen-separated descriptions. Include the issue number when available.
-- Commit coherent, reviewable milestones. Inspect staged and unstaged changes, preserve unrelated work, and review the selectively staged diff for secrets and accidental artifacts.
+- Break substantial work into incremental, independently reviewable commits. Each should represent a meaningful, verifiable step. Avoid both trivial commits and oversized ones.
+- Inspect staged and unstaged changes, preserve unrelated work, and review the selectively staged diff for secrets and accidental artifacts.
 - Push only when requested. A PR creation request authorizes pushing its branch. Merging requires separate authorization.
 - Ask before destructive Git operations, rewriting shared history, or discarding changes.
 
