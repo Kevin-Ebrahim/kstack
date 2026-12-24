@@ -1,7 +1,5 @@
 # TypeScript patterns
 
-Code examples for each rule in `SKILL.md`. The underlying principles are language-agnostic. See [type-system-discipline](../../principle-type-system-discipline/SKILL.md). Validate external data at entry and preserve established invariants internally.
-
 ## Branded types
 
 Brand primitives so they can't be mixed up. Validate once at the boundary. Downstream code trusts the type.
@@ -274,11 +272,8 @@ const config = { theme: "dark", cols: 3 } satisfies Config;
 
 ## Boundary validation
 
-Validate external data at entry and rely on established invariants internally. Revalidate when a new trust boundary is crossed.
-
 - **Wire formats** (proto, JSON-RPC): follow the protocol's compatibility rules and the parser's supported options. Do not silently discard security-relevant unknown fields.
 - **Persisted JSON:** versioned blob with a try/catch around the parse.
-- **Don't re-validate** deep in call chains.
 
 ## Schema-derived types
 

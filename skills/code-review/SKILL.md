@@ -25,7 +25,11 @@ Trace changed behavior through callers, data boundaries, error paths, state tran
 
 Identify the assumptions that would cause the most harm if wrong. Check them against the actual implementation and pinned versions. Use the smallest authorized test or reproduction that could disprove each one.
 
-Use structural smells such as duplication, speculative abstractions, confusing names, and excessive indirection as investigation prompts. Report them only when they produce a concrete actionable problem; do not turn taste into a mandatory finding.
+Use these checks when relevant. Report a finding only when you can show a concrete consequence.
+
+- If a guard changes, use [boundary discipline](../principle-boundary-discipline/SKILL.md) to trace where the input becomes trustworthy and what could invalidate it.
+- If a test seems brittle or misses a regression, use [test behavior](../principle-test-behavior-not-implementation/SKILL.md) to check what the caller can observe.
+- If a change duplicates logic or adds speculative abstractions, use [simplify](../simplify/SKILL.md) to identify what can go.
 
 The coordinating agent checks the code and evidence behind the agents' findings, resolves disagreements, and removes unsupported or duplicate claims. Separate introduced defects from pre-existing issues. Avoid duplicating findings already enforced by tooling unless the change bypasses or breaks that enforcement.
 

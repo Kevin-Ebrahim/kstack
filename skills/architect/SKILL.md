@@ -16,7 +16,8 @@ Read the affected code, requirements, repository instructions, tests, and existi
 
 Sketch realistic caller usage first, then derive types, signatures, and module boundaries. Use pseudocode until production edits are requested. Compare alternatives when a material choice is open.
 
-- Choose data structures for the common reads and writes. Use types to rule out invalid states. If two flags must stay in sync, model the valid states and transitions directly. Keep simple branches local when a new abstraction would only move them.
+- Choose data structures for common reads and writes. If flags must stay in sync or identifiers are easy to mix up, use [type system discipline](../principle-type-system-discipline/SKILL.md) to rule out invalid combinations. Keep simple branches local when an abstraction would only move them.
+- When data enters from another system or storage, use [boundary discipline](../principle-boundary-discipline/SKILL.md) to decide where validation belongs and what callers can trust.
 - Give each invariant one owner. If multiple actors can write the same state, use [shared state](references/shared-state.md) to decide whether to separate their writes or coordinate them.
 - For retryable operations, walk through a second run and a restart after each side effect. Compare durable state with the goal, apply only missing changes, and show how to distinguish abandoned work from a live operation.
 
