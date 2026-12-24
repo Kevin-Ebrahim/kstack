@@ -16,4 +16,6 @@ Keep this checkout in place for the skill links. Edit your global instructions i
 
 Open Codex and try `$code-review Review my staged changes`.
 
+Run [`./scripts/doctor.sh`](docs/setup.md#check-the-installation) to check your installation.
+
 [Setup, upgrades, and included libraries](docs/setup.md) · [Example Codex settings](docs/codex-config.toml) · [Third-party notices](third-party-notices.md)

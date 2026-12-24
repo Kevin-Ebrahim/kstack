@@ -1,0 +1,129 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+for tool in git node npx codex python3; do
+  command -v "$tool" >/dev/null || { echo "Missing tool: $tool" >&2; exit 1; }
+done
+echo "✓ Git, Node.js, npx, Codex and Python available"
+
+cd -- "$(dirname -- "$(realpath -- "${BASH_SOURCE[0]}")")/.."
+exec python3 - <<'PY'
+import os
+import re
+import shutil
+import sys
+from pathlib import Path
+
+try:
+    import tomllib
+    import yaml
+except ImportError:
+    sys.exit("The health check requires Python 3.11+ and PyYAML.")
+
+repo = Path.cwd()
+codex = Path(os.environ.get("CODEX_HOME") or Path.home() / ".codex")
+links = Path.home() / ".agents/skills"
+problems = []
+
+
+def check(label, failures):
+    if failures:
+        problems.extend(failures)
+        for item in failures:
+            print(f"✗ {label}: {item}")
+    else:
+        print(f"✓ {label}")
+
+
+def metadata(path, text):
+    try:
+        values = yaml.safe_load(text)
+    except yaml.YAMLError:
+        sys.exit(f"Invalid YAML in {path}")
+    if not isinstance(values, dict):
+        sys.exit(f"Expected YAML metadata in {path}")
+    return values
+
+
+agents = codex / "AGENTS.md"
+errors = []
+if not agents.is_file() or agents.is_symlink():
+    errors.append(f"expected a regular file at {agents}")
+if (repo / "AGENTS.md").is_symlink():
+    errors.append("unexpected checkout link, run the installer to migrate it")
+check("Global instructions", errors)
+
+sources = sorted((repo / "skills").glob("*/SKILL.md"))
+if not sources:
+    sys.exit("No kstack skills found.")
+errors = []
+manual = 0
+for source in sources:
+    name = source.parent.name
+    target = links / name
+    if not target.is_symlink() or target.resolve() != source.parent:
+        errors.append(f"{target} should link to {source.parent}")
+    settings = source.parent / "agents/openai.yaml"
+    if settings.exists():
+        policy = metadata(settings, settings.read_text()).get("policy", {})
+        manual += policy.get("allow_implicit_invocation") is False
+check(f"{len(sources)} kstack skills ({len(sources) - manual} automatic, {manual} manual)", errors)
+
+broken = []
+names = {}
+errors = []
+for root in (links, codex / "skills"):
+    for folder in sorted(root.glob("*")):
+        if folder.is_symlink() and not folder.exists():
+            broken.append(str(folder))
+            continue
+        source = folder / "SKILL.md"
+        if not source.is_file():
+            continue
+        header = re.match(r"^---\n(.*?)\n---[ \t]*$", source.read_text(), re.M | re.S)
+        name = metadata(source, header[1]).get("name") if header else None
+        if not isinstance(name, str) or not name:
+            errors.append(f"missing skill name in {source}")
+            continue
+        names.setdefault(name, set()).add(source.resolve())
+check("Local skill links", broken)
+for name, paths in names.items():
+    if len(paths) > 1:
+        errors.append(f"{name} in {', '.join(map(str, sorted(paths)))}")
+check("Unique local skill names", errors)
+
+errors = []
+count = 0
+for root in (repo / "skills", repo / "marketplace"):
+    for path in root.rglob("*.md"):
+        text = re.sub(r"```.*?```", "", path.read_text(), flags=re.S)
+        for ref in re.findall(r"\]\(([^)]+)\)", text):
+            target = ref.split("#")[0]
+            if target.endswith(".md") and "://" not in target:
+                count += 1
+                if not (path.parent / target).is_file():
+                    errors.append(f"{path.relative_to(repo)} -> {target}")
+check(f"{count} local Markdown links", errors)
+
+try:
+    config = tomllib.loads((codex / "config.toml").read_text())
+except (OSError, tomllib.TOMLDecodeError) as exc:
+    sys.exit(f"Cannot read Codex configuration: {exc}")
+print("✓ Codex configuration parses")
+market = config.get("marketplaces", {}).get("kstack", {})
+plugin = config.get("plugins", {}).get("mattpocock-skills@kstack", {})
+errors = []
+if market.get("source") != str(repo / "marketplace") or not plugin.get("enabled"):
+    errors.append("run the installer to register this checkout")
+check("Bundled Matt Pocock plugin", errors)
+
+enabled = []
+errors = []
+for name, server in config.get("mcp_servers", {}).items():
+    if server.get("enabled", True):
+        enabled.append(name)
+        if "command" in server and not shutil.which(server["command"]):
+            errors.append(f"{name} command missing")
+check("MCP registrations: " + (", ".join(enabled) or "none"), errors)
+sys.exit(1 if problems else 0)
+PY

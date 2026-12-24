@@ -18,6 +18,12 @@ The installer leaves skill discovery settings unchanged. To help Codex choose sk
 
 If descriptions are cut short, adjust `max_context_tokens` under `[skills]`. The [example settings](codex-config.toml) use 7,000 tokens for the initial skill list. Merge the settings you want into your existing configuration. Leave plugin registrations, hooks, and machine-specific settings in place. Check the result with `codex debug prompt-input` and keep the output private because it includes your session instructions.
 
+## Check the installation
+
+Run `./scripts/doctor.sh` with Python 3.11 or newer and PyYAML. It checks prerequisites, global instructions, kstack links and invocation policies, duplicate local skill names, Markdown references, Codex settings, and the bundled plugin registration. It lists enabled MCP servers and checks local commands without starting servers or testing authentication.
+
+Run `./tests/install.sh` to exercise installation, upgrades, conflict handling, and removal in a temporary home. The tests use stand-ins for external installers and leave your setup alone.
+
 ## Upgrade an existing install
 
 If your global `AGENTS.md` still links into this checkout, save any local edits outside the checkout before updating. The installer replaces that legacy link with a regular global file. Restore saved edits there. If the checkout links back to the global file, the installer removes the checkout link so Codex reads the instructions only once.
