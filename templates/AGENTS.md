@@ -1,87 +1,43 @@
 # Global AGENTS.md
 
-## General
+These are personal defaults. Explicit user instructions take priority, followed by project instructions and repository conventions.
 
-- Follow applicable project-level `AGENTS.md` instructions and established repository conventions.
+## Skills and documentation
 
-## Skill defaults
+Follow the skill the user names or the workflow calls for. Otherwise, when available, use `$inline-pr-review` for inline PR comments, `$code-review` for code reviews, and `$grill` when asked to grill the user or run a short discovery interview.
 
-Follow the skill the user names or the active workflow calls. Otherwise, when available, use `$inline-pr-review` for inline PR comments, `$code-review` for code reviews, and `$grill` when asked to grill the user or run a short discovery interview.
+Use Context7 first for current library, framework, SDK, API, CLI, and cloud documentation, even for familiar tools. Follow `$context7-mcp` when available. Skip Context7 for general concepts and work unrelated to library or platform APIs.
 
 ## Architecture
 
-Use `architect before substantial changes`. Consider the complete
-scope of the work, including planned follow-up changes. Revisit
-the design as the implementation evolves.
+Use `$architect` before substantial changes. Account for planned follow-up work.
 
-At meaningful milestones, step back and ask: “Knowing everything
-I know now, would I still build it this way?”
+At meaningful milestones, ask “Knowing everything I know now, would I still build it this way?”
 
-If not, use `$principle-redesign-from-first-principles` to reconsider
-the design and correct course before continuing.
+If the answer is no, use `$principle-redesign-from-first-principles` to correct course within scope. Propose broader changes separately.
 
-## Git and repository hosting
+## Git
 
-- Name branches `<type>/<issue-or-task>` using lowercase, hyphen-separated descriptions; include an issue number when available.
-- Identify the hosting provider from the configured Git remotes.
-- For GitHub operations, use `gh`; if missing, attempt a local, non-privileged installation. Ask me to log in if needed, and explain installation or authentication blockers.
-- Commit coherent, reviewable milestones, following any task-specific timing instructions.
-- Before committing, inspect staged and unstaged changes, preserve unrelated work, and review the selectively staged diff for secrets and accidental artifacts.
-- Never push unless requested. Creating a PR authorizes pushing its branch, not merging.
-- Ask permission before destructive Git operations, rewriting shared history, or discarding changes.
+- Identify the host from Git remotes. For GitHub, use `gh`. If missing, try a user-local install without elevated privileges. Explain blockers and ask me to log in if needed.
+- Name branches `<type>/<issue-or-task>` using lowercase, hyphen-separated descriptions. Include the issue number when available.
+- Commit coherent, reviewable milestones. Inspect staged and unstaged changes, preserve unrelated work, and review the selectively staged diff for secrets and accidental artifacts.
+- Push only when requested. A PR creation request authorizes pushing its branch. Merging requires separate authorization.
+- Ask before destructive Git operations, rewriting shared history, or discarding changes.
 
-## Herdr worktrees
+Use `[type] concise imperative description`. Add a body when the reasoning or tradeoffs need explanation.
 
-- When a project needs local files/secrets in new Herdr worktrees, use the `herdr-worktreeinclude` plugin and list the required paths or patterns in `.worktreeinclude` at the primary checkout root.
-- Use a leading `/` to anchor a pattern, such as `/.env`, `/.env.*`, or `/apps/backend/.env`. Keep the source files Git-ignored and verify with `git check-ignore -- <path>`.
+Allowed types are `feat`, `fix`, `hotfix`, `ui`, `ux`, `refactor`, `perf`, `style`, `test`, `ci`, `security`, `build`, `config`, `db`, `infra`, `docs`, `chore`, `cleanup`, `release`, and `revert`. Reserve `style` for formatting only.
 
 ## Pull requests
 
-- Reuse existing PRs for the same branch rather than creating duplicates.
-- Check for relevant open issues. Use `Closes #123` when resolved or `Refs #123` when related.
-- Before creating or updating a PR, sync with the latest target branch, resolve conflicts, and rerun relevant checks.
-- Keep PR descriptions concise and proportional to the change.
-- Use draft PRs for incomplete work.
+- Reuse the branch’s open PR. Check relevant open issues and use `Closes #123` for resolved issues or `Refs #123` for related ones.
+- Before opening a PR or pushing code to an existing PR, sync with the latest target branch, resolve conflicts, and rerun relevant checks. Skip this for metadata-only edits.
+- Keep descriptions proportional to the change. Use drafts for incomplete work.
 
-## Commit messages
+## Herdr worktrees
 
-Use `[type] concise imperative description`. Choose the most appropriate prefix.
+For local files needed in new Herdr worktrees, use `herdr-worktreeinclude`. List root-anchored patterns such as `/.env` in the primary checkout’s `.worktreeinclude`. Verify each source is ignored with `git check-ignore -- <path>`.
 
-```text
-[feat]      new functionality
-[fix]       bug fixes
-[hotfix]    urgent production fixes
-[ui]        visual interface changes
-[ux]        interaction improvements
-[refactor]  structural changes without behavior changes
-[perf]      performance improvements
-[style]     formatting-only changes
-[test]      tests and coverage
-[ci]        CI/CD workflows
-[security]  security improvements
-[build]     build system and tooling
-[config]    configuration changes
-[db]        database changes
-[infra]     infrastructure changes
-[docs]      documentation
-[chore]     routine maintenance
-[cleanup]   removal of obsolete code or files
-[release]   version releases
-[revert]    reverted changes
-```
+## Personal files
 
-Keep subjects specific and concise. Add a commit body when the reasoning, tradeoffs, or implications need explanation.
-
-## File and folder naming
-
-- Personal directories directly under `~`: capitalized words separated by hyphens (`Personal-Projects`).
-- Personal subdirectories and files: lowercase, hyphen-separated names (`computer-graphics`).
-- Preserve names required by operating systems, apps, projects, and existing integrations.
-- Follow repository-specific conventions for project contents. Before renaming existing items, check and maintain dependent paths and avoid overwriting files.
-
-## Context7
-Use Context7 for current library, framework, SDK, API, CLI, and cloud service documentation, including setup, configuration, migrations, and API-specific debugging. Prefer it to web search, even for familiar tools. Skip it for general programming concepts and code work unrelated to library or platform APIs.
-
-1. Call `resolve-library-id` with the library and query unless given an exact `/org/project` ID. Choose the best match by relevance, reputation, snippets, and benchmark score; prefer the requested version.
-2. Call `query-docs` with a focused query per concept; combine concepts only when asking how they interact. Answer using the results.
-3. If docs lack an exact answer and `query-code` is available, use a source-enabled ID. Start with `grep` or `definition`, then read the indicated range. Pass a git tag for a version and stop after six calls. If indexing is pending, retry every 30 seconds for up to three minutes, then fall back to docs; retries do not count toward the limit. Cite source file and line.
+Use capitalized, hyphen-separated words for personal directories directly under `~` (`Personal-Projects`) and lowercase, hyphen-separated words for personal files and subdirectories (`computer-graphics`). Preserve names required by systems, apps, and integrations. When renaming, update dependent paths and avoid overwriting files.
