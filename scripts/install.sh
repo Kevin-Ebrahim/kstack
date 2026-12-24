@@ -67,7 +67,7 @@ if exists "$watermarks"; then
   done
 fi
 
-[[ -f $template ]] || fail "Missing source: $template"
+[[ -f $template && ! -L $template ]] || fail "Missing source: $template"
 for dir in "$skills" "${agents%/*}"; do
   if exists "$dir" && [[ ! -d $dir ]]; then
     fail "Not a directory: $dir"
@@ -76,23 +76,27 @@ done
 agents=$(realpath -m -- "${agents%/*}")/AGENTS.md
 [[ $agents != "$local_agents" ]] || fail "CODEX_HOME cannot be the checkout root"
 
-# Older installs linked the global file into the checkout or linked the checkout back.
-legacy=false
-if [[ -L $agents ]]; then
-  [[ ! -L $local_agents && $(realpath -m -- "$agents") == "$local_agents" ]] ||
-    fail "Unexpected instructions symlink: $agents"
-  legacy=true
-elif exists "$agents" && [[ ! -f $agents ]]; then
-  fail "Expected a regular file: $agents"
-fi
-
-seed=$template
+[[ $agents != "$template" ]] || fail "CODEX_HOME cannot be the template directory"
 if [[ -L $local_agents ]]; then
   [[ $(readlink -- "$local_agents") == "$agents" ]] ||
     fail "Unexpected instructions symlink: $local_agents"
 elif exists "$local_agents"; then
   [[ -f $local_agents ]] || fail "Expected a regular file: $local_agents"
-  if "$legacy"; then seed=$local_agents; fi
+fi
+
+# Accept an existing link or migrate the old checkout-root link and seeded copies.
+link_agents=true
+if [[ -L $agents ]]; then
+  target=$(realpath -m -- "$agents")
+  if [[ $target == "$template" ]]; then
+    link_agents=false
+  elif [[ $target != "$local_agents" || -L $local_agents ]]; then
+    fail "Unexpected instructions symlink: $agents"
+  fi
+elif exists "$agents"; then
+  [[ -f $agents ]] || fail "Expected a regular file: $agents"
+  cmp -s -- "$template" "$agents" ||
+    fail "Instructions differ. Merge or move $agents before linking $template"
 fi
 
 shopt -s nullglob
@@ -111,11 +115,8 @@ run mkdir -p -- "$skills" "${agents%/*}"
 for source_dir in "${pending[@]}"; do
   run ln -sT -- "$source_dir" "$skills/${source_dir##*/}"
 done
-if "$legacy"; then
-  run unlink -- "$agents"
-fi
-if "$legacy" || ! exists "$agents"; then
-  run cp -T -- "$seed" "$agents"
+if "$link_agents"; then
+  run ln -sfT -- "$template" "$agents"
 fi
 if [[ -L $local_agents ]]; then
   run unlink -- "$local_agents"

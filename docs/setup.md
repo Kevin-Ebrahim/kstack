@@ -6,7 +6,7 @@ Run `./scripts/install.sh --dry-run` from the kstack checkout to preview the ins
 
 The installer links skills into `~/.agents/skills`. Edit global instructions in `~/.codex/AGENTS.md` (or `$CODEX_HOME/AGENTS.md`).
 
-The installer seeds a missing global file from [the default instructions](../templates/AGENTS.md) and preserves later edits. A regular `AGENTS.md` in the checkout is reserved for project-specific rules. The installer stops before writing links if it finds a conflicting skill or an unexpected instructions link.
+The global file links to [templates/AGENTS.md](../templates/AGENTS.md). Commit changes there. Keeping global instructions outside the checkout root avoids loading them again as project rules.
 
 Invoke a skill by name, for example `$sharpen`. Skills with `policy.allow_implicit_invocation: false` in `agents/openai.yaml` require an explicit request in Codex. The `disable-model-invocation` field in `SKILL.md` applies to Claude Code.
 
@@ -26,7 +26,7 @@ Run `./tests/install.sh` to exercise installation, upgrades, conflict handling, 
 
 ## Upgrade an existing install
 
-If your global `AGENTS.md` still links into this checkout, save any local edits outside the checkout before updating. The installer replaces that legacy link with a regular global file. Restore saved edits there. If the checkout links back to the global file, the installer removes the checkout link so Codex reads the instructions only once.
+The installer replaces an identical global copy or a legacy link to the checkout root with a link to `templates/AGENTS.md`. It removes an old checkout link back to the global file. If a regular global file differs, installation stops before changing links. Compare the files and merge your edits or move the global file aside before retrying.
 
 Update the kstack checkout your symlinks point to. From that checkout, preview the links the upgrade will add and remove.
 
@@ -99,7 +99,7 @@ Run `./scripts/uninstall.sh --dry-run` to see which kstack links the script will
 
 To remove the bundled plugin, run `codex plugin remove mattpocock-skills@kstack` followed by `codex plugin marketplace remove kstack`.
 
-Your global instructions stay in place. If an older install left an `AGENTS.md.kstack-backup`, compare it with your current instructions before restoring it. Use each upstream library's own tools to manage its installation.
+The global instructions link stays in place. Before deleting the checkout, replace that link with a copy of `templates/AGENTS.md`. If an older install left an `AGENTS.md.kstack-backup`, compare it with your current instructions before restoring it. Use each upstream library's own tools to manage its installation.
 
 ## Set up optional MCP servers
 

@@ -12,7 +12,7 @@ cd kstack
 ./scripts/install.sh
 ```
 
-Keep this checkout in place for the skill links. Edit your global instructions in `~/.codex/AGENTS.md`.
+Keep this checkout in place. The installer links `~/.codex/AGENTS.md` to [the tracked global instructions](templates/AGENTS.md), so edits through either path show up in Git.
 
 Open Codex and try `$code-review Review my staged changes`.
 

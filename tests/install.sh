@@ -36,7 +36,7 @@ PY
 ./scripts/install.sh --dry-run >/dev/null
 [[ ! -e $skills && ! -e $agents && ! -e $HOME/calls ]]
 ./scripts/install.sh
-cmp templates/AGENTS.md "$agents"
+[[ -L $agents && $agents -ef templates/AGENTS.md ]]
 [[ ! -e AGENTS.md && ! -L AGENTS.md ]]
 for path in skills/*/SKILL.md; do
   [[ $HOME/.agents/$path -ef $path ]]
@@ -58,27 +58,43 @@ if ./scripts/doctor.sh >"$tmp/log" 2>&1; then exit 1; fi
 grep -Fq 'architect in ' "$tmp/log"
 mv "$skills/duplicate" "$tmp/duplicate"
 
-echo 'custom instructions' > "$agents"
+echo 'tracked edit' >> "$agents"
+grep -Fxq 'tracked edit' templates/AGENTS.md
+unlink "$agents"
+cp templates/AGENTS.md "$agents"
+if ./scripts/doctor.sh >"$tmp/log" 2>&1; then exit 1; fi
+grep -Fq 'Global instructions' "$tmp/log"
 ln -s "$agents" AGENTS.md
 ln -s "$PWD/skills/retired" "$skills/retired"
 ln -s "$tmp/other" "$skills/other"
 ./scripts/install.sh --upgrade --dry-run >/dev/null
-[[ -L AGENTS.md && -L $skills/retired ]]
+[[ ! -L $agents && -L AGENTS.md && -L $skills/retired ]]
 ./scripts/install.sh --upgrade >/dev/null
 [[ ! -L AGENTS.md && ! -L $skills/retired && -L $skills/other ]]
 ./scripts/install.sh
-grep -Fxq 'custom instructions' "$agents"
+[[ -L $agents && $agents -ef templates/AGENTS.md ]]
 
 # Migrate the original global link after the old tracked file has moved.
 unlink "$agents"
 ln -s "$PWD/AGENTS.md" "$agents"
 ./scripts/install.sh
-[[ ! -L $agents && ! -L AGENTS.md ]]
-cmp templates/AGENTS.md "$agents"
+[[ ! -L AGENTS.md ]]
+[[ -L $agents && $agents -ef templates/AGENTS.md ]]
 echo 'local instructions' > AGENTS.md
 ./scripts/install.sh
 grep -Fxq 'local instructions' AGENTS.md
-cmp templates/AGENTS.md "$agents"
+[[ -L $agents && $agents -ef templates/AGENTS.md ]]
+
+unlink "$agents"
+echo 'personal edits' > "$agents"
+if ./scripts/install.sh >"$tmp/log" 2>&1; then exit 1; fi
+grep -Fxq 'personal edits' "$agents"
+mv "$agents" "$tmp/personal"
+ln -s "$tmp/personal" "$agents"
+if ./scripts/install.sh >"$tmp/log" 2>&1; then exit 1; fi
+[[ $agents -ef $tmp/personal ]]
+unlink "$agents"
+./scripts/install.sh
 
 ./scripts/uninstall.sh >/dev/null
 [[ ! -L $skills/architect && -L $skills/other && -f $skills/remove-ai-marks/SKILL.md ]]

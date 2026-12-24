@@ -47,8 +47,9 @@ def metadata(path, text):
 
 agents = codex / "AGENTS.md"
 errors = []
-if not agents.is_file() or agents.is_symlink():
-    errors.append(f"expected a regular file at {agents}")
+source = repo / "templates/AGENTS.md"
+if not source.is_file() or source.is_symlink() or not agents.is_symlink() or agents.resolve(strict=False) != source:
+    errors.append(f"{agents} should link to {source}")
 if (repo / "AGENTS.md").is_symlink():
     errors.append("unexpected checkout link, run the installer to migrate it")
 check("Global instructions", errors)
