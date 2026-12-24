@@ -1,12 +1,12 @@
 ---
 name: typescript-best-practices
-description: TypeScript best practices. Use when reading or editing any .ts or .tsx file.
+description: "Design or review TypeScript types, public interfaces, data models, and runtime validation. Skip incidental TypeScript edits and unrelated code reading."
 disable-model-invocation: true
 ---
 
 # TypeScript best practices
 
-Apply [type-system-discipline](../principle-type-system-discipline/SKILL.md) first. Use these defaults when reading or editing TypeScript; applicability comes from the task and file type, not a provider-specific path matcher. Follow the repository's established types, schema library, naming, and public API contracts. Avoid unrelated migrations solely to match an example.
+Follow the repository's established types, schema library, naming, and public API contracts. Avoid unrelated migrations solely to match an example.
 
 | Rule | Summary |
 |------|---------|
