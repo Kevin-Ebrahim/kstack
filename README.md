@@ -12,7 +12,7 @@ cd kstack
 ./scripts/install.sh
 ```
 
-Keep this checkout in place. Codex reads the skills and global `AGENTS.md` through symlinks.
+Keep this checkout in place for the skill links. The checkout’s `AGENTS.md` links to your global instructions in `~/.codex/AGENTS.md`.
 
 Open Codex and try `$code-review Review my staged changes`.
 

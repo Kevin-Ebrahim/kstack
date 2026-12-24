@@ -45,7 +45,8 @@ script=$(realpath -- "${BASH_SOURCE[0]}")
 repo=$(dirname -- "$(dirname -- "$script")")
 skills=$HOME/.agents/skills
 agents=${CODEX_HOME:-$HOME/.codex}/AGENTS.md
-backup=$agents.kstack-backup
+local_agents=$repo/AGENTS.md
+template=$repo/templates/AGENTS.md
 watermarks=$HOME/Repos/watermarks-remover
 url=https://github.com/guillaumemeyer/watermarks-remover.git
 text_skills=(clean-user-facing-text remove-ai-marks)
@@ -66,18 +67,35 @@ if exists "$watermarks"; then
   done
 fi
 
-[[ -f $repo/AGENTS.md ]] || fail "Missing source: $repo/AGENTS.md"
+[[ -f $template ]] || fail "Missing source: $template"
 for dir in "$skills" "${agents%/*}"; do
   if exists "$dir" && [[ ! -d $dir ]]; then
     fail "Not a directory: $dir"
   fi
 done
-link_agents=true
-if [[ -L $agents && $agents -ef $repo/AGENTS.md ]]; then
-  link_agents=false
-elif exists "$agents"; then
-  [[ ! -d $agents || -L $agents ]] || fail "Destination is a directory: $agents"
-  ! exists "$backup" || fail "Existing backup would be overwritten: $backup"
+agents=$(realpath -m -- "${agents%/*}")/AGENTS.md
+[[ $agents != "$local_agents" ]] || fail "CODEX_HOME cannot be the checkout root"
+
+# An older install can leave a dangling link when Git moves the tracked file.
+legacy=false
+if [[ -L $agents ]]; then
+  [[ ! -L $local_agents && $(realpath -m -- "$agents") == "$local_agents" ]] ||
+    fail "Unexpected instructions symlink: $agents"
+  legacy=true
+elif exists "$agents" && [[ ! -f $agents ]]; then
+  fail "Expected a regular file: $agents"
+fi
+
+seed=$template
+if [[ -L $local_agents ]]; then
+  [[ $(realpath -m -- "$local_agents") == "$agents" ]] ||
+    fail "Unexpected instructions symlink: $local_agents"
+elif exists "$local_agents"; then
+  [[ -f $local_agents ]] || fail "Expected a regular file: $local_agents"
+  if ! "$legacy" && exists "$agents"; then
+    fail "Both instructions files exist. Reconcile $local_agents and $agents first."
+  fi
+  seed=$local_agents
 fi
 
 shopt -s nullglob
@@ -96,11 +114,14 @@ run mkdir -p -- "$skills" "${agents%/*}"
 for source_dir in "${pending[@]}"; do
   run ln -sT -- "$source_dir" "$skills/${source_dir##*/}"
 done
-if "$link_agents"; then
-  if exists "$agents"; then
-    run mv -T -- "$agents" "$backup"
-  fi
-  run ln -sT -- "$repo/AGENTS.md" "$agents"
+if "$legacy"; then
+  run unlink -- "$agents"
+fi
+if "$legacy" || ! exists "$agents"; then
+  run cp -T -- "$seed" "$agents"
+fi
+if [[ ! -L $local_agents ]]; then
+  run ln -sfT -- "$agents" "$local_agents"
 fi
 
 if "$upgrade"; then

@@ -4,13 +4,15 @@
 
 Run `./scripts/install.sh --dry-run` from the kstack checkout to preview the install. Run `./scripts/install.sh` to apply it.
 
-The installer links skills into `~/.agents/skills` and links `AGENTS.md` into `~/.codex/AGENTS.md`. If you set `CODEX_HOME`, it uses `$CODEX_HOME/AGENTS.md`.
+The installer links skills into `~/.agents/skills`. It keeps your instructions in `~/.codex/AGENTS.md` (or `$CODEX_HOME/AGENTS.md`) and links the checkout’s `AGENTS.md` to that file. Editing either path updates your global instructions.
 
-The installer reuses matching symlinks. A conflicting skill name or backup stops the install before it writes any links. The installer moves any prior instructions file to `AGENTS.md.kstack-backup` before linking kstack's copy.
+If you have no global file, the installer copies [the default instructions](../templates/AGENTS.md) once. Later installs preserve your edits. Git ignores the checkout link. The installer stops before writing links if it finds a conflicting skill or an unexpected instructions link.
 
 You can also ask Codex to read a skill's `SKILL.md` directly from the checkout.
 
 ## Upgrade an existing install
+
+If your global `AGENTS.md` still links into this checkout, save any local edits outside the checkout before updating. Git moves the old tracked file to `templates/AGENTS.md`. The installer replaces the old global link with a regular file and creates the reverse link. Restore any saved edits to the global file afterward.
 
 Update the kstack checkout your symlinks point to. From that checkout, preview the links the upgrade will add and remove.
 
@@ -72,7 +74,7 @@ The service defaults to `http://127.0.0.1:8765`. See the [upstream Codex instruc
 
 Run `./scripts/uninstall.sh --dry-run` to see which kstack links the script will remove. Run `./scripts/uninstall.sh` to remove them. Pass the skills directory if you installed to a custom path.
 
-To remove kstack's global instructions, first check that the destination `AGENTS.md` links to this checkout. Remove the symlink and, if you have an `AGENTS.md.kstack-backup`, move the backup back to `AGENTS.md`. Use each upstream library's own tools to manage its installation.
+To disconnect the checkout, remove its `AGENTS.md` symlink. Your global file stays in place. If an older install left an `AGENTS.md.kstack-backup`, compare it with your current instructions before restoring it. Use each upstream library's own tools to manage its installation.
 
 ## Set up optional MCP servers
 
