@@ -8,6 +8,8 @@ The installer links skills into `~/.agents/skills`. It keeps your instructions i
 
 If you have no global file, the installer copies [the default instructions](../templates/AGENTS.md) once. Later installs preserve your edits. Git ignores the checkout link. The installer stops before writing links if it finds a conflicting skill or an unexpected instructions link.
 
+Invoke a skill by name, for example `$sharpen`. Skills with `policy.allow_implicit_invocation: false` in `agents/openai.yaml` require an explicit request in Codex. The `disable-model-invocation` field in `SKILL.md` applies to Claude Code.
+
 You can also ask Codex to read a skill's `SKILL.md` directly from the checkout.
 
 ## Upgrade an existing install

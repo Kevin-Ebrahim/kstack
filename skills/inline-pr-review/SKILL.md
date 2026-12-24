@@ -14,7 +14,7 @@ description: "Review a pull request using code-review, then pin verified finding
 ## Pin the comments
 
 - Use the exact line or short range where the author can act. Use the old side for a removed line and the new side for an added line. If the fix belongs in an unchanged or renamed file with no commentable line, attach it to the related change and name the exact file and line to fix. Put a finding in the review summary if it has no honest inline anchor.
-- Put one issue in each comment. Give a short instruction and the concrete reason it matters. Use [unslop](../unslop/SKILL.md) to cut filler before saving.
+- Put one issue in each comment. Give a short instruction and the concrete reason it matters. Cut filler before saving.
 - Include a fenced code block when the exact correction helps. Check the snippet against the surrounding code. Use the host's suggestion format only when the snippet can replace the selected lines as written. Place any source link after the explanation.
 
 ## Save or update the draft

@@ -16,4 +16,4 @@ Match the requested depth. For an interactive lesson, build one concept at a tim
 
 Use diagrams, code, or examples when they clarify the idea. Prefer the lightest available medium; no image generation or fixed series of diagrams is required. Build a complex picture progressively when that makes it easier to follow.
 
-Write in plain language using [unslop](../unslop/SKILL.md). Keep the explanation itself central, with enough mechanism to be useful and no report about the act of teaching.
+Write in plain language. Explain how the subject works and skip commentary about the teaching process.
