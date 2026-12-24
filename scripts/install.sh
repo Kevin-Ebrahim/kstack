@@ -46,7 +46,7 @@ repo=$(dirname -- "$(dirname -- "$script")")
 skills=$HOME/.agents/skills
 agents=${CODEX_HOME:-$HOME/.codex}/AGENTS.md
 local_agents=$repo/AGENTS.md
-template=$repo/templates/AGENTS.md
+global_agents=$repo/global/AGENTS.md
 watermarks=$HOME/Repos/watermarks-remover
 url=https://github.com/guillaumemeyer/watermarks-remover.git
 text_skills=(clean-user-facing-text remove-ai-marks)
@@ -67,7 +67,7 @@ if exists "$watermarks"; then
   done
 fi
 
-[[ -f $template && ! -L $template ]] || fail "Missing source: $template"
+[[ -f $global_agents && ! -L $global_agents ]] || fail "Missing source: $global_agents"
 for dir in "$skills" "${agents%/*}"; do
   if exists "$dir" && [[ ! -d $dir ]]; then
     fail "Not a directory: $dir"
@@ -76,7 +76,7 @@ done
 agents=$(realpath -m -- "${agents%/*}")/AGENTS.md
 [[ $agents != "$local_agents" ]] || fail "CODEX_HOME cannot be the checkout root"
 
-[[ $agents != "$template" ]] || fail "CODEX_HOME cannot be the template directory"
+[[ $agents != "$global_agents" ]] || fail "CODEX_HOME cannot be the global instructions directory"
 if [[ -L $local_agents ]]; then
   [[ $(readlink -- "$local_agents") == "$agents" ]] ||
     fail "Unexpected instructions symlink: $local_agents"
@@ -84,19 +84,21 @@ elif exists "$local_agents"; then
   [[ -f $local_agents ]] || fail "Expected a regular file: $local_agents"
 fi
 
-# Accept an existing link or migrate the old checkout-root link and seeded copies.
+# Migrate only known links or identical copies. A legacy target may be gone.
 link_agents=true
+target=$agents
 if [[ -L $agents ]]; then
   target=$(realpath -m -- "$agents")
-  if [[ $target == "$template" ]]; then
+  if [[ $target == "$global_agents" ]]; then
     link_agents=false
-  elif [[ $target != "$local_agents" || -L $local_agents ]]; then
+  elif [[ $target != "$repo/templates/AGENTS.md" && $target != "$local_agents" ]]; then
     fail "Unexpected instructions symlink: $agents"
   fi
-elif exists "$agents"; then
-  [[ -f $agents ]] || fail "Expected a regular file: $agents"
-  cmp -s -- "$template" "$agents" ||
-    fail "Instructions differ. Merge or move $agents before linking $template"
+fi
+if "$link_agents" && exists "$target"; then
+  [[ -f $target && ! -L $target ]] || fail "Expected a regular file: $target"
+  cmp -s -- "$global_agents" "$target" ||
+    fail "Instructions differ. Merge or move $target before linking $global_agents"
 fi
 
 shopt -s nullglob
@@ -116,7 +118,7 @@ for source_dir in "${pending[@]}"; do
   run ln -sT -- "$source_dir" "$skills/${source_dir##*/}"
 done
 if "$link_agents"; then
-  run ln -sfT -- "$template" "$agents"
+  run ln -sfT -- "$global_agents" "$agents"
 fi
 if [[ -L $local_agents ]]; then
   run unlink -- "$local_agents"

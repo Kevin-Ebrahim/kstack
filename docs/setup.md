@@ -6,7 +6,7 @@ Run `./scripts/install.sh --dry-run` from the kstack checkout to preview the ins
 
 The installer links skills into `~/.agents/skills`. Edit global instructions in `~/.codex/AGENTS.md` (or `$CODEX_HOME/AGENTS.md`).
 
-The global file links to [templates/AGENTS.md](../templates/AGENTS.md). Commit changes there. Keeping global instructions outside the checkout root avoids loading them again as project rules.
+The global file links to [global/AGENTS.md](../global/AGENTS.md). Commit changes there. Keeping global instructions outside the checkout root avoids loading them again as project rules.
 
 Invoke a skill by name, for example `$sharpen`. Skills with `policy.allow_implicit_invocation: false` in `agents/openai.yaml` require an explicit request in Codex. The `disable-model-invocation` field in `SKILL.md` applies to Claude Code.
 
@@ -26,7 +26,7 @@ Run `./tests/install.sh` to exercise installation, upgrades, conflict handling, 
 
 ## Upgrade an existing install
 
-The installer replaces an identical global copy or a legacy link to the checkout root with a link to `templates/AGENTS.md`. It removes an old checkout link back to the global file. If a regular global file differs, installation stops before changing links. Compare the files and merge your edits or move the global file aside before retrying.
+The installer redirects legacy links from `templates/AGENTS.md` or the checkout root to `global/AGENTS.md`, even if the old target is gone. It also replaces an identical global copy and removes a checkout link back to the global file. If existing instructions differ, merge your edits before retrying. Keep the checkout root's `AGENTS.md` for project-specific rules only.
 
 Update the kstack checkout your symlinks point to. From that checkout, preview the links the upgrade will add and remove.
 
@@ -99,7 +99,7 @@ Run `./scripts/uninstall.sh --dry-run` to see which kstack links the script will
 
 To remove the bundled plugin, run `codex plugin remove mattpocock-skills@kstack` followed by `codex plugin marketplace remove kstack`.
 
-The global instructions link stays in place. Before deleting the checkout, replace that link with a copy of `templates/AGENTS.md`. If an older install left an `AGENTS.md.kstack-backup`, compare it with your current instructions before restoring it. Use each upstream library's own tools to manage its installation.
+The global instructions link stays in place. Before deleting the checkout, replace that link with a copy of `global/AGENTS.md`. If an older install left an `AGENTS.md.kstack-backup`, compare it with your current instructions before restoring it. Use each upstream library's own tools to manage its installation.
 
 ## Set up optional MCP servers
 

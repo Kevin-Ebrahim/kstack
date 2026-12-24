@@ -12,7 +12,7 @@ cd kstack
 ./scripts/install.sh
 ```
 
-Keep this checkout in place. The installer links `~/.codex/AGENTS.md` to [the tracked global instructions](templates/AGENTS.md), so edits through either path show up in Git.
+Keep this checkout in place. The installer links `~/.codex/AGENTS.md` to [the tracked global instructions](global/AGENTS.md), so edits through either path show up in Git.
 
 Open Codex and try `$code-review Review my staged changes`.
 

@@ -47,11 +47,14 @@ def metadata(path, text):
 
 agents = codex / "AGENTS.md"
 errors = []
-source = repo / "templates/AGENTS.md"
+source = repo / "global/AGENTS.md"
 if not source.is_file() or source.is_symlink() or not agents.is_symlink() or agents.resolve(strict=False) != source:
     errors.append(f"{agents} should link to {source}")
-if (repo / "AGENTS.md").is_symlink():
+local = repo / "AGENTS.md"
+if local.is_symlink():
     errors.append("unexpected checkout link, run the installer to migrate it")
+elif local.is_file() and source.is_file() and local.read_bytes() == source.read_bytes():
+    errors.append("checkout AGENTS.md duplicates the global instructions")
 check("Global instructions", errors)
 
 sources = sorted((repo / "skills").glob("*/SKILL.md"))

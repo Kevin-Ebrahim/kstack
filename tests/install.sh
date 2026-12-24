@@ -12,7 +12,7 @@ skills=$HOME/.agents/skills
 agents=$CODEX_HOME/AGENTS.md
 watermarks=$HOME/Repos/watermarks-remover
 mkdir -p "$tmp/bin" "$tmp/checkout" "$watermarks/skills"
-cp -R "$repo"/{scripts,templates,marketplace,skills,third-party-notices.md} "$tmp/checkout/"
+cp -R "$repo"/{scripts,global,marketplace,skills,third-party-notices.md} "$tmp/checkout/"
 cd "$tmp/checkout"
 
 # Stand in for the upstream installers and reuse a local watermarks checkout.
@@ -36,7 +36,7 @@ PY
 ./scripts/install.sh --dry-run >/dev/null
 [[ ! -e $skills && ! -e $agents && ! -e $HOME/calls ]]
 ./scripts/install.sh
-[[ -L $agents && $agents -ef templates/AGENTS.md ]]
+[[ -L $agents && $agents -ef global/AGENTS.md ]]
 [[ ! -e AGENTS.md && ! -L AGENTS.md ]]
 for path in skills/*/SKILL.md; do
   [[ $HOME/.agents/$path -ef $path ]]
@@ -58,10 +58,13 @@ if ./scripts/doctor.sh >"$tmp/log" 2>&1; then exit 1; fi
 grep -Fq 'architect in ' "$tmp/log"
 mv "$skills/duplicate" "$tmp/duplicate"
 
+git init -q .
+git add -- global/AGENTS.md
 echo 'tracked edit' >> "$agents"
-grep -Fxq 'tracked edit' templates/AGENTS.md
+grep -Fxq 'tracked edit' global/AGENTS.md
+[[ $(git diff --name-only) == global/AGENTS.md ]]
 unlink "$agents"
-cp templates/AGENTS.md "$agents"
+cp global/AGENTS.md "$agents"
 if ./scripts/doctor.sh >"$tmp/log" 2>&1; then exit 1; fi
 grep -Fq 'Global instructions' "$tmp/log"
 ln -s "$agents" AGENTS.md
@@ -72,18 +75,32 @@ ln -s "$tmp/other" "$skills/other"
 ./scripts/install.sh --upgrade >/dev/null
 [[ ! -L AGENTS.md && ! -L $skills/retired && -L $skills/other ]]
 ./scripts/install.sh
-[[ -L $agents && $agents -ef templates/AGENTS.md ]]
+[[ -L $agents && $agents -ef global/AGENTS.md ]]
 
-# Migrate the original global link after the old tracked file has moved.
-unlink "$agents"
-ln -s "$PWD/AGENTS.md" "$agents"
+# Both previous targets can disappear when the checkout is updated.
+for old in templates/AGENTS.md AGENTS.md; do
+  ln -sfT "$PWD/$old" "$agents"
+  ./scripts/install.sh --upgrade --dry-run >/dev/null
+  [[ -L $agents && ! -e $agents ]]
+  ./scripts/install.sh --upgrade >/dev/null
+  [[ ! -L AGENTS.md && -L $agents && $agents -ef global/AGENTS.md ]]
+done
+mkdir templates
+echo 'unmerged edits' > templates/AGENTS.md
+ln -sfT "$PWD/templates/AGENTS.md" "$agents"
+if ./scripts/install.sh >"$tmp/log" 2>&1; then exit 1; fi
+[[ $agents -ef templates/AGENTS.md ]]
+grep -Fxq 'unmerged edits' "$agents"
+cp global/AGENTS.md templates/AGENTS.md
 ./scripts/install.sh
-[[ ! -L AGENTS.md ]]
-[[ -L $agents && $agents -ef templates/AGENTS.md ]]
+[[ $agents -ef global/AGENTS.md ]]
+cp global/AGENTS.md AGENTS.md
+if ./scripts/doctor.sh >"$tmp/log" 2>&1; then exit 1; fi
+grep -Fq 'duplicates the global instructions' "$tmp/log"
 echo 'local instructions' > AGENTS.md
 ./scripts/install.sh
 grep -Fxq 'local instructions' AGENTS.md
-[[ -L $agents && $agents -ef templates/AGENTS.md ]]
+[[ -L $agents && $agents -ef global/AGENTS.md ]]
 
 unlink "$agents"
 echo 'personal edits' > "$agents"
