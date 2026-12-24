@@ -1,0 +1,7 @@
+{
+  "name": "mattpocock-skills",
+  "version": "1.3.2-kstack.1",
+  "description": "kstack selection of Matt Pocock\u2019s architecture review, explanation and project setup skills.",
+  "license": "MIT",
+  "skills": "./skills/"
+}

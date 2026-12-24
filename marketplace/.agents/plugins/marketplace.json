@@ -1,0 +1,13 @@
+{
+  "name": "kstack",
+  "plugins": [
+    {
+      "name": "mattpocock-skills",
+      "source": {
+        "source": "local",
+        "path": "./mattpocock-skills"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

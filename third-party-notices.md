@@ -10,6 +10,8 @@ Copyright (c) 2026 Lauren Tan. [Source](https://github.com/cursor/plugins/tree/d
 
 Copyright (c) 2026 Matt Pocock. [Source](https://github.com/mattpocock/skills/tree/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d) · [Grilling source](https://github.com/mattpocock/skills/blob/5863806dd4e15c63174bee4e7515a4256792ecfa/skills/productivity/grilling/SKILL.md) · [MIT license](docs/third-party-licenses.md#mit)
 
+The [local Codex plugin](marketplace/mattpocock-skills) adapts three skills from [Matt Pocock's skills v1.3.2](https://github.com/mattpocock/skills/tree/688f28b1fffc493a91d0d92f4a41ec1a8a853194). It includes the design, domain modeling and grilling guidance as architecture review references. [MIT license](marketplace/mattpocock-skills/LICENSE)
+
 ### Trail of Bits
 
 kstack adapts parts of Trail of Bits' Sharp Edges, Insecure Defaults, and Supply Chain Risk Auditor skills for its security review skill. kstack licenses those adaptations under CC BY-SA 4.0. [Upstream source](https://github.com/trailofbits/skills/tree/e4dd0bb5b15535f7c5a0834187dffba6ac37e4ff) · [CC BY-SA 4.0 legal code](https://creativecommons.org/licenses/by-sa/4.0/legalcode) · [kstack security review](skills/security-review/SKILL.md)
