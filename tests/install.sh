@@ -53,6 +53,10 @@ source = "$PWD/marketplace"
 enabled = true
 EOF
 ./scripts/doctor.sh
+unlink "$skills/architect"
+if ./scripts/doctor.sh >"$tmp/log" 2>&1; then exit 1; fi
+grep -Fq './scripts/install.sh --dry-run' "$tmp/log"
+ln -s "$PWD/skills/architect" "$skills/architect"
 cp -R skills/architect "$skills/duplicate"
 if ./scripts/doctor.sh >"$tmp/log" 2>&1; then exit 1; fi
 grep -Fq 'architect in ' "$tmp/log"
@@ -67,6 +71,7 @@ unlink "$agents"
 cp global/AGENTS.md "$agents"
 if ./scripts/doctor.sh >"$tmp/log" 2>&1; then exit 1; fi
 grep -Fq 'Global instructions' "$tmp/log"
+grep -Fq './scripts/install.sh --dry-run' "$tmp/log"
 ln -s "$agents" AGENTS.md
 ln -s "$PWD/skills/retired" "$skills/retired"
 ln -s "$tmp/other" "$skills/other"

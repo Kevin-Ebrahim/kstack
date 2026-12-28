@@ -2,7 +2,7 @@
 set -euo pipefail
 
 for tool in git node npx codex python3; do
-  command -v "$tool" >/dev/null || { echo "Missing tool: $tool" >&2; exit 1; }
+  command -v "$tool" >/dev/null || { echo "Missing tool: $tool. Install it or add it to PATH." >&2; exit 1; }
 done
 echo "✓ Git, Node.js, npx, Codex and Python available"
 
@@ -26,11 +26,13 @@ links = Path.home() / ".agents/skills"
 problems = []
 
 
-def check(label, failures):
+def check(label, failures, hint=None):
     if failures:
         problems.extend(failures)
         for item in failures:
             print(f"✗ {label}: {item}")
+        if hint:
+            print(f"  {hint}")
     else:
         print(f"✓ {label}")
 
@@ -45,17 +47,23 @@ def metadata(path, text):
     return values
 
 
+preview = "Preview changes and check for conflicts with ./scripts/install.sh --dry-run"
+instructions_hint = None
 agents = codex / "AGENTS.md"
 errors = []
 source = repo / "global/AGENTS.md"
-if not source.is_file() or source.is_symlink() or not agents.is_symlink() or agents.resolve(strict=False) != source:
+if not source.is_file() or source.is_symlink():
+    errors.append(f"Restore the tracked file at {source}")
+elif not agents.is_symlink() or agents.resolve(strict=False) != source:
     errors.append(f"{agents} should link to {source}")
+    instructions_hint = preview
 local = repo / "AGENTS.md"
 if local.is_symlink():
-    errors.append("unexpected checkout link, run the installer to migrate it")
+    errors.append("unexpected checkout link")
+    instructions_hint = preview
 elif local.is_file() and source.is_file() and local.read_bytes() == source.read_bytes():
     errors.append("checkout AGENTS.md duplicates the global instructions")
-check("Global instructions", errors)
+check("Global instructions", errors, instructions_hint)
 
 sources = sorted((repo / "skills").glob("*/SKILL.md"))
 if not sources:
@@ -71,7 +79,7 @@ for source in sources:
     if settings.exists():
         policy = metadata(settings, settings.read_text()).get("policy", {})
         manual += policy.get("allow_implicit_invocation") is False
-check(f"{len(sources)} kstack skills ({len(sources) - manual} automatic, {manual} manual)", errors)
+check(f"{len(sources)} kstack skills ({len(sources) - manual} automatic, {manual} manual)", errors, preview)
 
 broken = []
 names = {}
@@ -118,8 +126,8 @@ market = config.get("marketplaces", {}).get("kstack", {})
 plugin = config.get("plugins", {}).get("mattpocock-skills@kstack", {})
 errors = []
 if market.get("source") != str(repo / "marketplace") or not plugin.get("enabled"):
-    errors.append("run the installer to register this checkout")
-check("Bundled Matt Pocock plugin", errors)
+    errors.append("register this checkout and enable mattpocock-skills@kstack")
+check("Bundled Matt Pocock plugin", errors, preview)
 
 enabled = []
 errors = []
@@ -127,7 +135,7 @@ for name, server in config.get("mcp_servers", {}).items():
     if server.get("enabled", True):
         enabled.append(name)
         if "command" in server and not shutil.which(server["command"]):
-            errors.append(f"{name} command missing")
+            errors.append(f"{name} command missing. Install {server['command']} or correct its path in config.toml")
 check("MCP registrations: " + (", ".join(enabled) or "none"), errors)
 sys.exit(1 if problems else 0)
 PY
