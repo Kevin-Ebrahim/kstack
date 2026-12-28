@@ -1,0 +1,3 @@
+interface:
+  display_name: "Project Goals"
+  short_description: "Define how to tell if a project or subsystem succeeds"

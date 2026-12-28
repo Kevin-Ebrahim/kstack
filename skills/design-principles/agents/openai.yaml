@@ -1,0 +1,3 @@
+interface:
+  display_name: "Design Principles"
+  short_description: "Resolve tradeoffs and capture recurring design decisions"
