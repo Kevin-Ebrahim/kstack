@@ -32,6 +32,7 @@ When adding a principle, name the decision it would change.
 
 - Identify the host from Git remotes. For GitHub, use `gh`. If missing, try a user-local install without elevated privileges. Explain blockers and ask me to log in if needed.
 - Name branches `<type>/<issue-or-task>` using lowercase, hyphen-separated descriptions. Include the issue number when available.
+- Create worktrees under `~/Dev/worktrees/<repo>/<branch>`, replacing `/` in branch names with `-`. Specify the branch at creation time to avoid generated IDs.
 - Break substantial work into incremental, independently reviewable commits. Each should represent a meaningful, verifiable step. Avoid both trivial commits and oversized ones.
 - Inspect staged and unstaged changes, preserve unrelated work, and review the selectively staged diff for secrets and accidental artifacts.
 - Push only when requested. A PR creation request authorizes pushing its branch. Merging requires separate authorization.
@@ -47,9 +48,11 @@ Allowed types are `feat`, `fix`, `hotfix`, `ui`, `ux`, `refactor`, `perf`, `styl
 - Before opening a PR or pushing code to an existing PR, sync with the latest target branch, resolve conflicts, and rerun relevant checks. Skip this for metadata-only edits.
 - Keep descriptions proportional to the change. Use drafts for incomplete work.
 
-## Herdr worktrees
+## Worktree environment files
 
-For local files needed in new Herdr worktrees, use `herdr-worktreeinclude`. List root-anchored patterns such as `/.env` in the primary checkout’s `.worktreeinclude`. Verify each source is ignored with `git check-ignore -- <path>`.
+Treat the primary checkout as the source of truth for shared local environment variables. When introducing a variable in a linked worktree, update the tracked `.env.example` with a safe example and add the variable to the corresponding local file in both checkouts. Preserve existing values and keep temporary or branch-specific overrides in the worktree. Ask me for missing secrets. Never expose secret values or commit local environment files.
+
+For local files needed in new worktrees, use `t3-worktree-include` for T3 Code or `herdr-worktreeinclude` for Herdr. List root-anchored patterns such as `/.env` in the primary checkout’s `.worktreeinclude`. Before writing local values, verify that Git ignores the file in both checkouts with `git check-ignore -- <path>`. Verify that the include rules select the file for new worktrees. T3’s `--dry-run` skips files that already exist in the destination.
 
 ## Personal files
 
