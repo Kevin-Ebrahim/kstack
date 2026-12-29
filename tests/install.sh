@@ -12,7 +12,7 @@ skills=$HOME/.agents/skills
 agents=$CODEX_HOME/AGENTS.md
 watermarks=$HOME/Repos/watermarks-remover
 mkdir -p "$tmp/bin" "$tmp/checkout" "$watermarks/skills"
-cp -R "$repo"/{scripts,global,marketplace,skills,third-party-notices.md} "$tmp/checkout/"
+cp -R "$repo"/{scripts,global,marketplace,references,skills,third-party-notices.md} "$tmp/checkout/"
 cd "$tmp/checkout"
 
 # Stand in for the upstream installers and reuse a local watermarks checkout.
@@ -47,6 +47,10 @@ PY
 for path in skills/*/SKILL.md; do
   [[ $HOME/.agents/$path -ef $path ]]
 done
+for path in skills/*/shared; do
+  [[ $HOME/.agents/$path -ef references ]]
+done
+[[ ! -e $skills/references && ! -e $skills/principle-prove-it-works ]]
 python3 - <<'PY'
 from pathlib import Path
 import yaml
@@ -71,6 +75,14 @@ source = "$PWD/marketplace"
 enabled = true
 EOF
 ./scripts/doctor.sh
+mv references/typescript-patterns.md "$tmp/"
+if ./scripts/doctor.sh >"$tmp/log" 2>&1; then exit 1; fi
+grep -Fq 'references/typescript.md -> typescript-patterns.md' "$tmp/log"
+mv "$tmp/typescript-patterns.md" references/
+mv references/prove-it-works.md "$tmp/"
+if ./scripts/doctor.sh >"$tmp/log" 2>&1; then exit 1; fi
+grep -Fq 'skills/debug/SKILL.md -> shared/prove-it-works.md' "$tmp/log"
+mv "$tmp/prove-it-works.md" references/
 echo 'Use `$missing-workflow`.' >> global/AGENTS.md
 if ./scripts/doctor.sh >"$tmp/log" 2>&1; then exit 1; fi
 grep -Fq 'missing-workflow' "$tmp/log"
@@ -98,6 +110,7 @@ ln -s "$agents" AGENTS.md
 unlink "$skills/debug"
 unlink "$skills/redesign"
 ln -s "$PWD/skills/principle-fix-root-causes" "$skills/principle-fix-root-causes"
+ln -s "$PWD/skills/principle-prove-it-works" "$skills/principle-prove-it-works"
 ln -s "$PWD/skills/figure-it-out" "$skills/figure-it-out"
 ln -s "$tmp/other" "$skills/other"
 cp "$HOME/calls" "$tmp/before-upgrade"
@@ -106,6 +119,7 @@ cp "$HOME/calls" "$tmp/before-upgrade"
 ./scripts/install.sh --upgrade --kstack-only >/dev/null
 [[ ! -L AGENTS.md && ! -L $skills/principle-fix-root-causes && ! -L $skills/figure-it-out && -L $skills/other ]]
 [[ $skills/debug -ef skills/debug && $skills/redesign -ef skills/redesign ]]
+[[ ! -L $skills/principle-prove-it-works && $skills/debug/shared/prove-it-works.md -ef references/prove-it-works.md ]]
 cmp "$HOME/calls" "$tmp/before-upgrade"
 [[ -f $skills/remove-ai-marks/SKILL.md && -f $skills/clean-user-facing-text/SKILL.md ]]
 ./scripts/install.sh

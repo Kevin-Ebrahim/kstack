@@ -11,6 +11,8 @@ Combine three perspectives: APIs that make insecure use easy, defaults that weak
 
 Resolve the repository, diff, service, or named paths from the request. Read relevant architecture, configuration wrappers, manifests, deployment definitions, and existing security expectations. Identify protected data/actions, who can influence inputs or configuration, and where trust is enforced.
 
+When a security decision relies on previously validated data, use [boundary discipline](shared/boundary-discipline.md) to check for unchecked entry points or later mutations that invalidate the guarantee.
+
 Honor a narrow target. Tests, examples, or development tools explicitly named by the user remain in scope, but distinguish their exposure from production. Do not infer that a filename makes a path safe or that a permissive setting makes it exploitable.
 
 Use read-only inspection and controlled local checks by default. Do not install or execute audited dependencies, probe live third-party systems, rotate secrets, change access, or publish findings as a side effect. Redact discovered credentials rather than echoing them into a report.

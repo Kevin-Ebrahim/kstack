@@ -1,12 +1,4 @@
----
-name: principle-explain-the-number
-description: "Assess whether an evaluation score or quality metric supports a decision. Use benchmark-checklist for speed, latency, and throughput comparisons."
-disable-model-invocation: true
----
-
-# Explain the Number
-
-For performance measurements, use [benchmark-checklist](../benchmark-checklist/SKILL.md).
+# Interpreting a quality metric
 
 For an evaluation, state which decision the score informs and what difference would matter. Check how the score was computed before interpreting it.
 

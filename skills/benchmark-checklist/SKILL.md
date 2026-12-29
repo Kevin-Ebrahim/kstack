@@ -14,6 +14,8 @@ For a quick ballpark the user asked for, one run is enough. Still check question
 
 - Write down the claim you expect to make, in the words you would ship ("export is 30% faster at p50 on the 60k-row dataset"). The questions test that sentence.
 - Read the measurement script. Note what it times, counts, and ignores.
+- If each run needs manual setup, use [repeatable checks](shared/build-the-lever.md) to hold inputs and conditions constant.
+- If a speedup depends on accepting a quality tradeoff, check [how the quality score was measured](shared/explain-the-number.md) to see whether it captures the loss.
 - Check the load average with `uptime` and the core count with `nproc`. If the machine is busy, find out what is running. If you cannot stop it, interleave the sides so both see the same noise, and say so in the report.
 
 ## The questions

@@ -12,6 +12,8 @@ Establish intent from the user, requirements, commits, and relevant discussion. 
 
 Look for boundary failures, invalid states, ordering, partial failure, compatibility, and plausible counterexamples. For each candidate, run a focused test or reproduction against real code when authorized. For a design, use a small prototype or probe the current implementation. Keep temporary artifacts outside the reviewed tree where practical.
 
+If several cases depend on identical setup, use [repeatable checks](shared/build-the-lever.md) to isolate the variable under test. If a counterexample only shows an internal anomaly, [trace the outcome](shared/prove-it-works.md) to establish whether a consumer is affected.
+
 Use a single agent by default. Multiple independent adversarial passes are optional when delegation is available and authorized; isolate writes and carry uncommitted changes into the reviewed snapshot.
 
 Verify the failure yourself and distinguish pre-existing defects from regressions. Merge findings with the same root cause. A finding needs an input, exact reproduction command, observed result, and required behavior. Do not report style preferences or hypothetical future changes as defects.

@@ -22,6 +22,6 @@ For a whole-flow audit, include entry and exit in both directions, direct visits
 
 For an audit, report the failing paths and how to reproduce them. When asked to fix them, trace the first bad frame to the state change that caused it. Keep the current usable screen or shared layout in place until the destination is ready, where access permits. On a direct visit, show the destination's stable layout from the first available paint. Preserve useful slow-load and error feedback.
 
-Extend the project's browser suite with the failing path. Verify it fails on the original behavior and passes after the fix. If building a new frame check, verify it detects a deliberately injected one-frame blank in a disposable fixture. Rerun the affected paths, including their return journeys, and identify any untested branches.
+Extend the project's browser suite with the failing path. If the destination assertion passes despite a flash, use [outcome verification](shared/prove-it-works.md) to identify the missing observation during the handoff. Verify the check fails on the original behavior and passes after the fix. If building a new frame check, verify it detects a deliberately injected one-frame blank in a disposable fixture. Rerun the affected paths, including their return journeys, and identify any untested branches.
 
 In Prophab Metering, start with the Page navigation section of `docs/DESIGN.md`. Reuse `expectTransition` in `e2e/transition.ts`, add journeys to `e2e/navigation.e2e.ts`, and run `vp run test:browser`.

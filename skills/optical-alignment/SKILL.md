@@ -93,3 +93,6 @@ from confirmed findings.
 
 After a fix, compare matched before and after captures at both scales.
 Verify the original failure and check other consumers of any shared change.
+If a component preview looks right but the app still looks wrong, use
+[outcome verification](shared/prove-it-works.md) to isolate the difference
+in the affected state and scale.

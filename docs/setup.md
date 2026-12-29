@@ -12,6 +12,8 @@ Invoke a skill by name, for example `$sharpen`. Skills with `policy.allow_implic
 
 You can also ask Codex to read a skill's `SKILL.md` directly from the checkout.
 
+Skills link to [shared references](../references/) at the decisions they inform. Each participating skill's `shared/` symlink points there so the same links work through `~/.agents/skills`. The installer exposes only directories containing `SKILL.md` as commands.
+
 ### Show skill descriptions in Codex
 
 The installer leaves skill discovery settings unchanged. To help Codex choose skills by their descriptions, set `omit_skill_descriptions = false` under `[features]` in `~/.codex/config.toml` and restart Codex.
@@ -20,7 +22,7 @@ If descriptions are cut short, adjust `max_context_tokens` under `[skills]`. The
 
 ## Check the installation
 
-Run `./scripts/doctor.sh` with Python 3.11 or newer and PyYAML. It checks prerequisites, global instructions, kstack links and invocation policies, duplicate local skill names, Markdown references, Codex settings, and the bundled plugin registration. It lists enabled MCP servers and checks local commands without starting servers or testing authentication.
+Run `./scripts/doctor.sh` with Python 3.11 or newer and PyYAML. It checks prerequisites, global instructions and their skill references, kstack links and invocation policies, duplicate local skill names, Markdown links including shared references, Codex settings, and the bundled plugin registration. It lists enabled MCP servers and checks local commands without starting servers or testing authentication.
 
 Run `./tests/install.sh` to exercise installation, upgrades, conflict handling, and removal in a temporary home. The tests use stand-ins for external installers and leave your setup alone.
 

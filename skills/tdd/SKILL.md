@@ -14,10 +14,10 @@ Do not force a test when it would be impractical. If the available test would re
 
 1. **Understand the bug.** Identify the intended behavior, current behavior, affected path, and smallest observable reproduction.
 2. **Choose the narrowest executable check.** Prefer the closest unit, component, integration, or regression test already used for that codepath. If no practical test path is obvious, do not create one from scratch just to satisfy the workflow.
-3. **Write the failing test first.** Capture the expected behavior in the smallest test that would have caught the bug. If the assertion depends on a mock or internal call order, use [test behavior](../principle-test-behavior-not-implementation/SKILL.md) to check whether it captures the caller's contract.
+3. **Write the failing test first.** Capture the expected behavior in the smallest test that would have caught the bug. If the assertion depends on a mock or internal call order, use [observable behavior](shared/test-behavior.md) to check whether it captures the caller's contract.
 4. **Run the new test before fixing.** Confirm it fails for the intended reason. If it passes or fails for an unrelated reason, correct the test or reproduction before editing the implementation.
 5. **Fix the bug.** Make the smallest production change that satisfies the intended behavior while preserving nearby contracts.
-6. **Rerun the regression test.** Confirm the test now passes.
+6. **Rerun the regression test.** Confirm the test now passes. If it stops at a mock or intermediate result, [verify the outcome](shared/prove-it-works.md) to cover the remaining path to the user.
 
 ## If a Failing Test Is Impractical
 

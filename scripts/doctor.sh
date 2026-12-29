@@ -115,7 +115,7 @@ if agents.is_file():
 
 errors = []
 count = 0
-for root in (repo / "skills", repo / "marketplace"):
+for root in (repo / "skills", repo / "references", repo / "marketplace"):
     for path in root.rglob("*.md"):
         text = re.sub(r"```.*?```", "", path.read_text(), flags=re.S)
         for ref in re.findall(r"\]\(([^)]+)\)", text):

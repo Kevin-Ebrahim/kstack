@@ -27,8 +27,12 @@ Identify the assumptions that would cause the most harm if wrong. Check them aga
 
 Use these checks when relevant. Report a finding only when you can show a concrete consequence.
 
-- If a guard changes, use [boundary discipline](../principle-boundary-discipline/SKILL.md) to trace where the input becomes trustworthy and what could invalidate it.
-- If a test seems brittle or misses a regression, use [test behavior](../principle-test-behavior-not-implementation/SKILL.md) to check what the caller can observe.
+- If a guard changes, use [boundary discipline](shared/boundary-discipline.md) to trace where the input becomes trustworthy and what could invalidate it.
+- If a model gains variants or interchangeable IDs, use [type system discipline](shared/type-system-discipline.md) to find invalid states or missed cases the compiler still accepts.
+- If a TypeScript change adds a cast, guard or duplicate schema, check [TypeScript contracts](shared/typescript.md) for guarantees the implementation fails to establish.
+- If a test seems brittle or misses a regression, check [observable behavior](shared/test-behavior.md) to identify which promise the test should protect.
+- If a layer or shared state obscures ownership, [trace a decision](shared/minimize-reader-load.md) to pinpoint the extra dependencies callers must track.
+- If a quality score justifies a change, check [how it was measured](shared/explain-the-number.md) for missing cases or a misleading comparison.
 - If a change duplicates logic or adds speculative abstractions, use [simplify](../simplify/SKILL.md) to identify what can go.
 
 The coordinating agent checks the code and evidence behind the agents' findings, resolves disagreements, and removes unsupported or duplicate claims. Separate introduced defects from pre-existing issues. Avoid duplicating findings already enforced by tooling unless the change bypasses or breaks that enforcement.

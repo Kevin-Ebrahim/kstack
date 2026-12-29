@@ -16,8 +16,10 @@ Read the affected code, requirements, repository instructions, tests, and existi
 
 Sketch realistic caller usage first, then derive types, signatures, and module boundaries. Use pseudocode until production edits are requested. Compare alternatives when a material choice is open.
 
-- Choose data structures for common reads and writes. If flags must stay in sync or identifiers are easy to mix up, use [type system discipline](../principle-type-system-discipline/SKILL.md) to rule out invalid combinations. Keep simple branches local when an abstraction would only move them.
-- When data enters from another system or storage, use [boundary discipline](../principle-boundary-discipline/SKILL.md) to decide where validation belongs and what callers can trust.
+- Choose data structures for common reads and writes. If flags must stay in sync or identifiers are easy to mix up, use [type system discipline](shared/type-system-discipline.md) to rule out invalid combinations.
+- When designing a TypeScript API, use [TypeScript contracts](shared/typescript.md) to express constraints without forcing callers to cast or repeat schema definitions.
+- When data enters from another system or storage, use [boundary discipline](shared/boundary-discipline.md) to decide where validation belongs and what callers can trust.
+- When a proposed layer hides state or adds indirection, [trace one decision](shared/minimize-reader-load.md) to see whether the layer makes ownership easier to find.
 - Give each invariant one owner. If multiple actors can write the same state, use [shared state](references/shared-state.md) to decide whether to separate their writes or coordinate them.
 - For retryable operations, walk through a second run and a restart after each side effect. Compare durable state with the goal, apply only missing changes, and show how to distinguish abandoned work from a live operation.
 
