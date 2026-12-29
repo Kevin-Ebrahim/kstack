@@ -3,11 +3,12 @@ set -euo pipefail
 
 usage() {
   cat <<HELP
-Usage: ${0##*/} [--dry-run] [--upgrade]
+Usage: ${0##*/} [--dry-run] [--upgrade] [--kstack-only]
 Install kstack, three Matt Pocock skills, Emil Kowalski's skills
 and watermarks-remover globally for Codex.
-  --dry-run  Preview changes without writing files.
-  --upgrade  Also remove retired kstack links from this checkout.
+  --dry-run      Preview changes without writing files.
+  --upgrade      Also remove retired kstack links from this checkout.
+  --kstack-only  Link kstack skills and global instructions without installing third-party libraries.
 HELP
 }
 
@@ -32,11 +33,13 @@ run() {
 
 dry_run=false
 upgrade=false
+kstack_only=false
 for arg in "$@"; do
   case "$arg" in
     -h|--help) usage; exit 0 ;;
     --dry-run) dry_run=true ;;
     --upgrade) upgrade=true ;;
+    --kstack-only) kstack_only=true ;;
     *) usage >&2; exit 2 ;;
   esac
 done
@@ -52,13 +55,13 @@ url=https://github.com/guillaumemeyer/watermarks-remover.git
 text_skills=(clean-user-facing-text remove-ai-marks)
 
 # Check dependencies and conflicts before changing any links.
-if ! "$dry_run"; then
+if ! "$kstack_only" && ! "$dry_run"; then
   for tool in git python3 npx codex; do
     command -v "$tool" >/dev/null || fail "Missing required command: $tool"
   done
 fi
 
-if exists "$watermarks"; then
+if ! "$kstack_only" && exists "$watermarks"; then
   [[ -d $watermarks/.git && -f $watermarks/install_skill.py &&
      $(git -C "$watermarks" remote get-url origin) == "$url" ]] ||
     fail "Cannot reuse watermarks-remover checkout: $watermarks"
@@ -129,6 +132,8 @@ if "$upgrade"; then
   if "$dry_run"; then cleanup+=(--dry-run); fi
   "$repo/scripts/uninstall.sh" "${cleanup[@]}" "$skills"
 fi
+
+if "$kstack_only"; then exit 0; fi
 
 cd -- "$repo"
 run codex plugin marketplace add "$repo/marketplace"

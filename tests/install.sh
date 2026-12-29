@@ -35,6 +35,12 @@ PY
 
 ./scripts/install.sh --dry-run >/dev/null
 [[ ! -e $skills && ! -e $agents && ! -e $HOME/calls ]]
+(
+  export HOME="$tmp/kstack-only" CODEX_HOME="$tmp/kstack-only/.codex"
+  ./scripts/install.sh --kstack-only
+  [[ -L $CODEX_HOME/AGENTS.md && -L $HOME/.agents/skills/architect ]]
+  [[ ! -e $HOME/calls && ! -e $HOME/Repos ]]
+)
 ./scripts/install.sh
 [[ -L $agents && $agents -ef global/AGENTS.md ]]
 [[ ! -e AGENTS.md && ! -L AGENTS.md ]]
@@ -75,10 +81,13 @@ grep -Fq './scripts/install.sh --dry-run' "$tmp/log"
 ln -s "$agents" AGENTS.md
 ln -s "$PWD/skills/retired" "$skills/retired"
 ln -s "$tmp/other" "$skills/other"
-./scripts/install.sh --upgrade --dry-run >/dev/null
+cp "$HOME/calls" "$tmp/before-upgrade"
+./scripts/install.sh --upgrade --kstack-only --dry-run >/dev/null
 [[ ! -L $agents && -L AGENTS.md && -L $skills/retired ]]
-./scripts/install.sh --upgrade >/dev/null
+./scripts/install.sh --upgrade --kstack-only >/dev/null
 [[ ! -L AGENTS.md && ! -L $skills/retired && -L $skills/other ]]
+cmp "$HOME/calls" "$tmp/before-upgrade"
+[[ -f $skills/remove-ai-marks/SKILL.md && -f $skills/clean-user-facing-text/SKILL.md ]]
 ./scripts/install.sh
 [[ -L $agents && $agents -ef global/AGENTS.md ]]
 

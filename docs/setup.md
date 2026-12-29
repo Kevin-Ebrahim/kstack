@@ -40,11 +40,11 @@ After checking the list, run the upgrade.
 ./scripts/install.sh --upgrade
 ```
 
-The upgrade links new skills and removes retired skill symlinks that belong to this checkout.
+The upgrade links new skills and removes retired skill symlinks that belong to this checkout. To update only kstack skills and global instructions, add `--kstack-only` to both commands. This skips all third-party installers.
 
 ## Included libraries
 
-Every install and upgrade installs the bundled Matt Pocock selection and Emil Kowalski's skills globally. Open a new Codex session after installation.
+By default, the installer adds the bundled Matt Pocock selection and Emil Kowalski's skills globally. Open a new Codex session after installation.
 
 Use the commands below to install each library on its own.
 
