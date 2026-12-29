@@ -20,9 +20,8 @@ If descriptions are cut short, adjust `max_context_tokens` under `[skills]`. The
 
 ## Try the foundational skills
 
-Each works independently. Suppose you're considering moving a skill into another skill's reference notes.
+You can use either skill independently. Suppose you want fewer commands while keeping existing review workflows intact.
 
-- [`$project-goals`](../skills/project-goals/SKILL.md) — “I want fewer skills to choose from. What should still work for someone who uses code review every day?”
 - [`$design-principles`](../skills/design-principles/SKILL.md) — “When does guidance deserve its own command? Compare boundary validation with preparing an inline PR review.”
 - [`$empirical-research`](../skills/empirical-research/SKILL.md) — “In a disposable copy, move boundary validation into a reference. Check whether an upgrade removes the old link and whether existing skills can still find the guidance.”
 
