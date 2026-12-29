@@ -68,6 +68,7 @@ check("Global instructions", errors, instructions_hint)
 sources = sorted((repo / "skills").glob("*/SKILL.md"))
 if not sources:
     sys.exit("No kstack skills found.")
+kstack = {path.parent.name for path in sources}
 errors = []
 manual = 0
 for source in sources:
@@ -97,12 +98,20 @@ for root in (links, codex / "skills"):
         if not isinstance(name, str) or not name:
             errors.append(f"missing skill name in {source}")
             continue
+        if root == links and folder.name in kstack and name != folder.name:
+            errors.append(f"{source} declares {name}, expected {folder.name}")
         names.setdefault(name, set()).add(source.resolve())
 check("Local skill links", broken)
 for name, paths in names.items():
     if len(paths) > 1:
         errors.append(f"{name} in {', '.join(map(str, sorted(paths)))}")
 check("Unique local skill names", errors)
+
+if agents.is_file():
+    routes = set(re.findall(r"`\$([a-z][a-z0-9-]*)`", agents.read_text()))
+    # Context7 is an optional external skill.
+    missing = routes - names.keys() - {"context7-mcp"}
+    check("Global skill references", sorted(missing), "Check the skill names in global/AGENTS.md and the installed links.")
 
 errors = []
 count = 0

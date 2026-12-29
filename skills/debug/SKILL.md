@@ -1,10 +1,10 @@
 ---
-name: principle-fix-root-causes
-description: "Trace failures to the first incorrect behavior. When repeated fixes fail, test their shared assumption before trying another."
+name: debug
+description: "Diagnose a bug by tracing the failure to the first incorrect behavior. When repeated fixes fail, test their shared assumption before trying another."
 disable-model-invocation: true
 ---
 
-# Fix root causes
+# Debug
 
 Trace the observed failure back to the first incorrect decision or missing handling. Reproduce it when practical and distinguish evidence from hypotheses.
 
@@ -12,7 +12,7 @@ If two fixes based on the same assumption fail the same check, write down that a
 
 Ask whether the triggering state is legitimate. If it can occur, handling it where the contract requires is a real fix. If it should be impossible, investigate its producer rather than hiding the consequence.
 
-Use actual errors, state, and targeted instrumentation. For restart-only bugs, inspect persisted configuration, caches, locks, and serialized state. Check related instances to understand the class, but repair only the authorized scope and report additional affected areas.
+Use actual errors, state, and targeted instrumentation. For restart-only bugs, inspect persisted configuration, caches, locks, and serialized state. Follow the cause across components. When fixing the bug, correct confirmed violations of the same requirement and preserve intentional differences.
 
 Guards, retries, and compatibility workarounds can be necessary. Preserve them until their protecting condition is removed or proven obsolete. Keep comments that explain non-obvious rationale.
 

@@ -47,6 +47,18 @@ PY
 for path in skills/*/SKILL.md; do
   [[ $HOME/.agents/$path -ef $path ]]
 done
+python3 - <<'PY'
+from pathlib import Path
+import yaml
+
+installed = Path.home() / ".agents/skills"
+for name in ("bro", "in-your-own-words", "interrogate", "sharpen", "show-me-your-work", "unslop"):
+    skill = installed / name
+    settings = yaml.safe_load((skill / "agents/openai.yaml").read_text())
+    assert settings["policy"]["allow_implicit_invocation"] is False, name
+    header = (skill / "SKILL.md").read_text().split("---", 2)[1]
+    assert yaml.safe_load(header)["disable-model-invocation"] is True, name
+PY
 grep -Fxq "codex plugin marketplace add $PWD/marketplace" "$HOME/calls"
 grep -Fxq 'codex plugin add mattpocock-skills@kstack' "$HOME/calls"
 grep -Fq 'add emilkowalski/skills' "$HOME/calls"
@@ -59,6 +71,10 @@ source = "$PWD/marketplace"
 enabled = true
 EOF
 ./scripts/doctor.sh
+echo 'Use `$missing-workflow`.' >> global/AGENTS.md
+if ./scripts/doctor.sh >"$tmp/log" 2>&1; then exit 1; fi
+grep -Fq 'missing-workflow' "$tmp/log"
+cp "$repo/global/AGENTS.md" global/AGENTS.md
 unlink "$skills/architect"
 if ./scripts/doctor.sh >"$tmp/log" 2>&1; then exit 1; fi
 grep -Fq './scripts/install.sh --dry-run' "$tmp/log"
@@ -79,13 +95,17 @@ if ./scripts/doctor.sh >"$tmp/log" 2>&1; then exit 1; fi
 grep -Fq 'Global instructions' "$tmp/log"
 grep -Fq './scripts/install.sh --dry-run' "$tmp/log"
 ln -s "$agents" AGENTS.md
-ln -s "$PWD/skills/retired" "$skills/retired"
+unlink "$skills/debug"
+unlink "$skills/redesign"
+ln -s "$PWD/skills/principle-fix-root-causes" "$skills/principle-fix-root-causes"
+ln -s "$PWD/skills/figure-it-out" "$skills/figure-it-out"
 ln -s "$tmp/other" "$skills/other"
 cp "$HOME/calls" "$tmp/before-upgrade"
 ./scripts/install.sh --upgrade --kstack-only --dry-run >/dev/null
-[[ ! -L $agents && -L AGENTS.md && -L $skills/retired ]]
+[[ ! -L $agents && -L AGENTS.md && -L $skills/principle-fix-root-causes && ! -L $skills/debug ]]
 ./scripts/install.sh --upgrade --kstack-only >/dev/null
-[[ ! -L AGENTS.md && ! -L $skills/retired && -L $skills/other ]]
+[[ ! -L AGENTS.md && ! -L $skills/principle-fix-root-causes && ! -L $skills/figure-it-out && -L $skills/other ]]
+[[ $skills/debug -ef skills/debug && $skills/redesign -ef skills/redesign ]]
 cmp "$HOME/calls" "$tmp/before-upgrade"
 [[ -f $skills/remove-ai-marks/SKILL.md && -f $skills/clean-user-facing-text/SKILL.md ]]
 ./scripts/install.sh

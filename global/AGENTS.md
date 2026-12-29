@@ -20,10 +20,11 @@ Use `$architect` before substantial changes. Account for planned follow-up work.
 - Enforce requirements through architecture, types or automated checks wherever practical.
 - Establish the full extent of a reported defect. Fix confirmed violations of the same behavioral requirement, preserve intentional differences and prevent recurrence structurally where justified. Recheck the original case.
 - Base compatibility decisions on project commitments, actual consumers and the consequences of being wrong.
+- Verify the intended outcome where the user or caller observes it. Choose and run the smallest check that would catch a failure there. State what remains unverified.
 
 At meaningful milestones, ask “Knowing everything I know now, would I still build it this way?”
 
-If the answer is no, use `$principle-redesign-from-first-principles` to correct course within scope. Propose broader changes separately.
+If the answer is no, use `$redesign` to correct course within scope. Propose broader changes separately.
 
 When adding a principle, name the decision it would change.
 
