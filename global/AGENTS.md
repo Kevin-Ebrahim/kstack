@@ -4,17 +4,28 @@ These are personal defaults. Explicit user instructions take priority, followed 
 
 ## Skills and documentation
 
+Reserve skills for specialized capabilities and reusable workflows. Keep project goals, constraints and measures of success in project documentation.
+
 Follow the skill the user names or the workflow calls for. Otherwise, when available, use `$inline-pr-review` for inline PR comments, `$code-review` for code reviews, and `$grill` when asked to grill the user or run a short discovery interview.
 
 Use Context7 first for current library, framework, SDK, API, CLI, and cloud documentation, even for familiar tools. Follow `$context7-mcp` when available. Skip Context7 for general concepts and work unrelated to library or platform APIs.
 
-## Architecture
+## Engineering principles
 
 Use `$architect` before substantial changes. Account for planned follow-up work.
+
+- When given an outcome, choose the design within scope. If you disagree with a prescribed approach, explain why before proceeding.
+- Judge alternatives against the project's goals and constraints. Challenge your preferred design as readily as existing code. Reconsider both when the evidence changes.
+- Isolate decisions likely to change. Share an abstraction when it keeps a common rule consistent. Let code that changes for different reasons evolve independently.
+- Enforce requirements through architecture, types or automated checks wherever practical.
+- Establish the full extent of a reported defect. Fix confirmed violations of the same behavioral requirement, preserve intentional differences and prevent recurrence structurally where justified. Recheck the original case.
+- Base compatibility decisions on project commitments, actual consumers and the consequences of being wrong.
 
 At meaningful milestones, ask “Knowing everything I know now, would I still build it this way?”
 
 If the answer is no, use `$principle-redesign-from-first-principles` to correct course within scope. Propose broader changes separately.
+
+When adding a principle, name the decision it would change.
 
 ## Git
 

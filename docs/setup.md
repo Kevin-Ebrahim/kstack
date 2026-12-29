@@ -18,15 +18,6 @@ The installer leaves skill discovery settings unchanged. To help Codex choose sk
 
 If descriptions are cut short, adjust `max_context_tokens` under `[skills]`. The [example settings](codex-config.toml) use 7,000 tokens for the initial skill list. Merge the settings you want into your existing configuration. Leave plugin registrations, hooks, and machine-specific settings in place. Check the result with `codex debug prompt-input` and keep the output private because it includes your session instructions.
 
-## Try the foundational skills
-
-You can use either skill independently. Suppose you want fewer commands while keeping existing review workflows intact.
-
-- [`$design-principles`](../skills/design-principles/SKILL.md) — “When does guidance deserve its own command? Compare boundary validation with preparing an inline PR review.”
-- [`$empirical-research`](../skills/empirical-research/SKILL.md) — “In a disposable copy, move boundary validation into a reference. Check whether an upgrade removes the old link and whether existing skills can still find the guidance.”
-
-For example, an upgrade can remove a retired link successfully while `$code-review` still points to the old file. Follow that link from the review workflow to check the whole result.
-
 ## Check the installation
 
 Run `./scripts/doctor.sh` with Python 3.11 or newer and PyYAML. It checks prerequisites, global instructions, kstack links and invocation policies, duplicate local skill names, Markdown references, Codex settings, and the bundled plugin registration. It lists enabled MCP servers and checks local commands without starting servers or testing authentication.
