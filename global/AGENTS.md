@@ -10,6 +10,17 @@ Follow the skill the user names or the workflow calls for. Otherwise, when avail
 
 Use Context7 first for current library, framework, SDK, API, CLI, and cloud documentation, even for familiar tools. Follow `$context7-mcp` when available. Skip Context7 for general concepts and work unrelated to library or platform APIs.
 
+## Local tooling
+
+Use the project's documented commands, lockfiles and test instructions first. Prefer these tools when available. If a command is missing, use an equivalent or check the local setup with `dev doctor agents diagnostics` where supported.
+
+- Search text with `rg` and filenames with `fd`. Use `ast-grep` for structural code searches and preview matches before rewriting.
+- Inspect JSON with `jq` and YAML with Mike Farah’s `yq`. Check the installed `yq` variant before editing files.
+- Discover tasks with `just --list` in projects with a justfile. Use `uv` for Python projects that use it.
+- Choose checks that fit the change, such as `ruff check`, `shellcheck`, `shfmt -d`, `actionlint` or `typos`.
+- Use `difft` for syntax-aware diffs, `tokei` for language counts and `tree -L 2` for a short directory overview.
+- Use `hyperfine` only for commands safe to repeat. Limit diagnostics to the intended processes and services, and keep secrets out of logs.
+
 ## Engineering principles
 
 Use `$architect` before substantial changes. Account for planned follow-up work.
